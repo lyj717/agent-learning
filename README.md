@@ -1,4 +1,4 @@
-﻿# agent-learning
+# agent-learning
 
 从零到 AI Agent 开发岗的学习仓库。用亲手实现、运行观察、独立排错和项目讲解记录能力；提交次数和代码行数不作为学习验收标准。
 
@@ -10,15 +10,24 @@
 - 交付标准：每阶段有可演示成果，可以是同一项目的新版本；关键机制另做跨天独立复现。
 - 具体时间安排、复习方式和阶段取舍见 [学习计划](docs/ai-agent-12周学习计划.md) 与 [日程表](docs/21天详细日程表.md)。
 
-**Week09 已开工（2026-11-21）**：方向 A｜MCP Server。本周排期、复验安排与逐日
-材料见 [Week09 README](weeks/week09_advanced/README.md)：约 4.5～5.5 天工作量铺在
-7 天里。Day64 **已验收（11-22，13/13）**、Day65 **已验收（11-23，22/22）**、
+**Week09 已验收（2026-11-26）**：方向 A｜MCP Server 交付完成。本周排期与逐日材料见
+[Week09 README](weeks/week09_advanced/README.md)：约 4.5～5.5 天工作量铺在 7 天里。
+Day64 **已验收（11-22，13/13）**、Day65 **已验收（11-23，22/22）**、
 Day66 **已验收（11-24，21/21）**、Day67 **已验收（11-24，18/18）**、
 Day68 **已验收（11-25，9/9 + 测试 10 passed）**、Day69 **已验收（11-26，10/10）**：
-真实模型通过宿主调用工具并给出带引用的回答。下一步 Day70（阶段变式与交接）。
+真实模型通过宿主调用工具并给出带引用的回答。Day70 阶段变式、口头与资源补练已验收，
+HANDOFF 见 [Week09 HANDOFF](weeks/week09_advanced/HANDOFF.md)。学员把 Week10 总目标定为
+「把前几周成果整合成真实可用的 agent 工具（工具调用、循环控制、RAG、MCP）」。
 
-Week08 已验收，Week09 选定 A｜MCP Server；入口见
-[Week08 README](weeks/week08_evaluation_reliability/README.md)。Week07 服务化主线
+**Week10 已开工（2026-11-26）**：整合型项目 + 作品集。约 5 天学习工作量铺在 7 天里，
+留约 2 天缓冲；Day71 定位、架构与复用决策的材料已就位，Day72 起按天给材料并安排
+三次闭卷复验。本周排期、目标项目契约、验收标准与超量预案见
+[Week10 README](weeks/week10_portfolio/README.md)。开工材料见
+[Day71 定位与架构](weeks/week10_portfolio/demos/day71/day71_定位与架构.md) 与
+[资产盘点脚本](weeks/week10_portfolio/demos/day71/day71_asset_inventory.py)。
+今天只做 Day71（预计 1/2 天），未验收前不提交。
+
+Week07 服务化主线
 Day50～56 已验收，交接与尾巴见 [Week07 HANDOFF](weeks/week07_production/HANDOFF.md)：
 接口与会话、SSE、标准 trace、并发/窗口限额、重试、错误映射、容器打包与最简页面；
 Day56 把限额、重试、追踪接成可跑服务，1/5/10 梯度与一次 504 的 trace 已留证。
