@@ -1,11 +1,11 @@
-"""Day72 CLI：用假模型跑一次最小 agent，并把 trace 写成 JSON。
+"""Day72/73 CLI：用假模型跑一次 agent，并把 trace 写成 JSON。
 
 用法（仓库根目录）：
     .venv\\Scripts\\python.exe -B -X utf8 -m projects.personal_agent --fake
-    .venv\\Scripts\\python.exe -B -X utf8 -m projects.personal_agent --fake --scenario bad_args
+    .venv\\Scripts\\python.exe -B -X utf8 -m projects.personal_agent --fake --scenario grounded_ok
 
-默认问题会走 normal 场景：假模型先搜「默认参数」，拿到结果后再收尾。
-输出目录默认 weeks/week10_portfolio/demos/day72/outputs/，已被 gitignore。
+Day72 场景输出目录是 weeks/week10_portfolio/demos/day72/outputs/，
+Day73 场景（grounded_ok 等 6 个）输出到 demos/day73/outputs/；两者都被 gitignore。
 """
 
 import argparse
@@ -15,11 +15,17 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from projects.personal_agent.agent_types import AgentResult
-from projects.personal_agent.fake_model import SCENARIOS, FakeModel, scenario_script
+from projects.personal_agent.fake_model import (
+    DAY73_SCENARIOS,
+    SCENARIOS,
+    FakeModel,
+    scenario_script,
+)
 from projects.personal_agent.host import run_agent
 from projects.personal_agent.tools import REPO_ROOT
 
 DAY72 = REPO_ROOT / "weeks/week10_portfolio/demos/day72"
+DAY73 = REPO_ROOT / "weeks/week10_portfolio/demos/day73"
 DEFAULT_QUESTION = "我的笔记里函数默认参数有什么坑？"
 
 
@@ -42,8 +48,18 @@ def _print_run(result: AgentResult, scenario: str, question: str) -> None:
                 f"[tool] 第 {event.get('step')} 轮 "
                 f"{event.get('tool')} {mark}：{preview}"
             )
+        elif kind == "answer":
+            mark = "通过" if event.get("ok") else "拒绝"
+            detail = event.get("status") or event.get("error") or ""
+            print(f"[answer] 第 {event.get('attempt')} 次{mark}：{detail}")
         elif kind == "final":
-            print(f"[final] stop_reason={event.get('stop_reason')}")
+            print(
+                f"[final] stop_reason={event.get('stop_reason')} "
+                f"模式={event.get('answer_mode', '-')} "
+                f"状态={event.get('status', '-')} "
+                f"引用={event.get('cited_ids', [])} "
+                f"尝试={event.get('attempts', '-')}"
+            )
         else:
             print(f"[{kind}] {event}")
     print()
@@ -73,7 +89,8 @@ async def _run(args: argparse.Namespace) -> None:
     )
     _print_run(result, args.scenario, args.question)
 
-    output_dir = Path(args.output_dir) if args.output_dir else DAY72 / "outputs"
+    output_root = DAY73 if args.scenario in DAY73_SCENARIOS else DAY72
+    output_dir = Path(args.output_dir) if args.output_dir else output_root / "outputs"
     output_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(tz=UTC).strftime("%Y%m%d_%H%M%S_%f")
     path = output_dir / f"fake_{args.scenario}_{stamp}.json"
@@ -102,13 +119,17 @@ def main() -> None:
     parser.add_argument(
         "--fake",
         action="store_true",
-        help="用脚本化假模型跑（Day72 只支持这一种）",
+        help="用脚本化假模型跑（Day72/73 只支持这一种）",
     )
     parser.add_argument(
         "--scenario",
         choices=SCENARIOS,
         default="normal",
-        help="假模型场景：正常 / 工具失败 / 未知工具 / 坏 JSON / 不用工具 / 达到轮数",
+        help=(
+            "假模型场景：Day72 的 normal/bad_args/unknown_tool/bad_json/"
+            "no_tool/max_steps；Day73 的 grounded_ok/grounded_bad_citation/"
+            "grounded_fail/insufficient/plain_weather/mixed"
+        ),
     )
     parser.add_argument("--question", default=DEFAULT_QUESTION, help="用户问题")
     parser.add_argument(
@@ -129,7 +150,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     if not args.fake:
-        parser.error("Day72 只支持 --fake；真实模型 Day73 再接")
+        parser.error("Day72/73 只支持 --fake；真实模型 Day74 再接")
     asyncio.run(_run(args))
 
 

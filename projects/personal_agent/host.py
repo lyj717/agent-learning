@@ -1,7 +1,10 @@
 """Day72 练习：把 MCP client、工具表和循环接成一个最小 agent。
 
 题面在 `weeks/week10_portfolio/demos/day72/day72_题目说明.md`；
-这里只放接口与 trace 契约，实现由你写。
+Day73 要在这份实现上加「工具表合并、证据池、plain/grounded 回答阶段」，
+题面在 `weeks/week10_portfolio/demos/day73/day73_题目说明.md`。
+Day73 需要的函数已经在文件顶部导入好；在没写对应代码之前，ruff 会报
+未使用（F401），写完就消失，不用管。
 
 你要实现的是 `run_agent`：建会话、拿工具表、跑假模型循环、执行工具、回填、
 写 trace、处理失败与轮数上限。今天不接真实模型，也不做引用校验。
@@ -12,7 +15,19 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from projects.personal_agent.action_tools import (
+    ACTION_NAMES,
+    ACTION_TOOLS,
+    execute_action,
+)
 from projects.personal_agent.agent_types import AgentResult
+from projects.personal_agent.answer import (
+    AnswerValidationError,
+    build_answer_messages,
+    collect_evidence,
+    render_grounded_answer,
+    validate_grounded_reply,
+)
 from projects.personal_agent.fake_model import FakeModel
 from projects.personal_agent.tools import (
     build_stdio_session,
@@ -54,14 +69,18 @@ async def run_agent(
     trace: list[dict] = []
     step = 0
     usage: dict = {}
+    stop_reason = "answer"
+    draft = ""
     factory = (
         session_factory()
         if session_factory is not None
         else build_stdio_session(notes_root)
     )
     async with factory as session:
-        tools = mcp_tools_to_openai(tools=(await session.list_tools()).tools)
-        tool_names = [tool["function"]["name"] for tool in tools]
+        mcp_tools = mcp_tools_to_openai(tools=(await session.list_tools()).tools)
+        tools = mcp_tools + ACTION_TOOLS
+        mcp_tools_name = [tool["function"]["name"] for tool in mcp_tools]
+        tool_names = mcp_tools_name + ACTION_NAMES
         trace.append(
             {
                 "event": "request",
@@ -82,22 +101,8 @@ async def run_agent(
             reply = model.chat(messages, tools)
             usage = reply.usage
             if not reply.tool_calls:
-                answer = reply.content
-                trace.append(
-                    {
-                        "event": "final",
-                        "stop_reason": "answer",
-                        "steps": step,
-                        "answer": answer,
-                    }
-                )
-                return AgentResult(
-                    answer=answer,
-                    stop_reason="answer",
-                    messages=messages,
-                    trace=trace,
-                    usage=usage,
-                )
+                draft = reply.content
+                break
             else:
                 tool_calls = reply.tool_calls
                 messages.append(
@@ -170,9 +175,17 @@ async def run_agent(
                             }
                         )
                         continue
-                    result = await session.call_tool(name, arguments)
-                    ok = not result.is_error
-                    text = tool_result_text(result)
+                    if name in ACTION_NAMES:
+                        ok = True
+                        try:
+                            text = execute_action(name, arguments)
+                        except ValueError as e:
+                            ok = False
+                            text = e
+                    else:
+                        result = await session.call_tool(name, arguments)
+                        ok = not result.is_error
+                        text = tool_result_text(result)
                     trace.append(
                         {
                             "event": "tool",
@@ -187,19 +200,85 @@ async def run_agent(
                     messages.append(
                         {"role": "tool", "tool_call_id": id, "content": text}
                     )
-        if step == max_steps:
-            trace.append(
-                {
-                    "event": "final",
-                    "stop_reason": "max_steps",
-                    "steps": step,
-                    "answer": "兜底回答",
-                }
-            )
-            return AgentResult(
-                answer="兜底回答",
-                stop_reason="max_steps",
-                messages=messages,
-                trace=trace,
-                usage=usage,
-            )
+        else:
+            stop_reason = "max_steps"
+    tool_events = [e for e in trace if e["event"] == "tool"]
+    evidence = collect_evidence(tool_events)
+    if not evidence and stop_reason == "answer" or stop_reason == "max_steps":
+        answer = draft if stop_reason == "answer" else "兜底回答"
+        trace.append(
+            {
+                "event": "final",
+                "stop_reason": stop_reason,
+                "steps": step,
+                "answer": answer,
+                "answer_mode": "plain",
+                "status": "not_applicable",
+                "cited_ids": [],
+                "evidence_count": 0,
+                "attempts": 0,
+            }
+        )
+    else:
+        draft = reply.content
+        attempts = 0
+        answer_messages = build_answer_messages(question, evidence, draft)
+        for attempt in (1, 2):
+            reply = model.chat(answer_messages, [])
+            attempts += 1
+            try:
+                payload = validate_grounded_reply(reply.content or "", evidence)
+            except AnswerValidationError as error:
+                trace.append(
+                    {
+                        "event": "answer",
+                        "attempt": attempt,
+                        "ok": False,
+                        "error": str(error),
+                    }
+                )
+                answer_messages.append(
+                    {"role": "assistant", "content": reply.content or ""}
+                )
+                answer_messages.append(
+                    {
+                        "role": "user",
+                        "content": f"上次输出不合法：{error}，只输出 JSON。",
+                    }
+                )
+            else:
+                trace.append(
+                    {
+                        "event": "answer",
+                        "attempt": attempt,
+                        "ok": True,
+                        "status": payload["status"],
+                    }
+                )
+                answer = render_grounded_answer(payload, evidence)
+                status = payload["status"]
+                cited_ids = payload["cited_ids"]
+                break
+        else:
+            answer = "抱歉，这次没能生成带依据的回答，请换个问法或稍后再试。"
+            status, cited_ids = "failed", []
+        trace.append(
+            {
+                "event": "final",
+                "stop_reason": stop_reason,
+                "steps": step,
+                "answer": answer,
+                "answer_mode": "grounded",
+                "status": status,
+                "cited_ids": cited_ids,
+                "evidence_count": len(evidence),
+                "attempts": attempts,
+            }
+        )
+    return AgentResult(
+        answer=answer,
+        stop_reason=stop_reason,
+        messages=messages,
+        trace=trace,
+        usage=usage,
+    )

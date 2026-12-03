@@ -1,11 +1,29 @@
 """宿主与假模型之间的数据结构契约。
 
-这些 dataclass 由 AI 提供，学员不用改；Day72 要写的是 host.py 里的循环。
+这些 dataclass 由 AI 提供，学员不用改；Day72 写 host.py 里的循环，
+Day73 在 answer.py 里用 Evidence 表示证据池的一条资料。
 字段含义都写在 docstring 里，写循环时照这里回填即可。
 """
 
 from dataclasses import dataclass, field
 from typing import Any
+
+
+@dataclass
+class Evidence:
+    """一条可引用的资料证据，来自知识工具的命中结果。
+
+    参数：
+        id（str）：证据编号，形如 ev_1；给模型引用、校验引用范围时用。
+        source（str）：来源文件，例如 python-notes.md。
+        line（int）：命中片段在来源文件里的起始行号（1 起）。
+        text（str）：片段原文，回答阶段会原样放进提示词。
+    """
+
+    id: str
+    source: str
+    line: int
+    text: str
 
 
 @dataclass

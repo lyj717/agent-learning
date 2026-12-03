@@ -1,9 +1,12 @@
-"""脚本化假模型：Day72 用它代替真实模型，专门制造正常与失败两类回合。
+"""脚本化假模型：Day72/73 用它代替真实模型，专门制造正常与失败两类回合。
 
 假模型不联网、不看消息内容，只按脚本顺序返回 ModelReply；同一套
-FakeModel 可以演「正常检索」「工具报错」「未知工具」「坏 JSON」「达到轮数」。
-真实模型 Day73 再接，接口保持 `.chat(messages, tools) -> ModelReply`。
+FakeModel 可以演「正常检索」「工具报错」「未知工具」「坏 JSON」「达到轮数」，
+Day73 再加「接地回答成功 / 引用伪造后重试 / 两次校验都失败 / 证据不足 /
+日常问答 / 混合问题」。接口保持 `.chat(messages, tools) -> ModelReply`。
 """
+
+import json
 
 from projects.personal_agent.agent_types import ModelReply, ToolCall
 
@@ -14,8 +17,62 @@ SCENARIOS = (
     "bad_json",
     "no_tool",
     "max_steps",
+    "grounded_ok",
+    "grounded_bad_citation",
+    "grounded_fail",
+    "insufficient",
+    "plain_weather",
+    "mixed",
 )
-"""CLI 的 --scenario 可选值。"""
+"""CLI 的 --scenario 可选值；前 6 个是 Day72 的，后 6 个是 Day73 的。"""
+
+DAY73_SCENARIOS = (
+    "grounded_ok",
+    "grounded_bad_citation",
+    "grounded_fail",
+    "insufficient",
+    "plain_weather",
+    "mixed",
+)
+"""Day73 检查器用的 6 个固定场景。"""
+
+
+def _search_default_parameters() -> ModelReply:
+    """返回「按关键词搜默认参数」的工具调用轮。"""
+    return ModelReply(
+        content=None,
+        tool_calls=[
+            ToolCall(
+                id="call_search_1",
+                name="search_notes",
+                arguments={"keyword": "默认参数", "limit": 3},
+            )
+        ],
+    )
+
+
+def _search_functions() -> ModelReply:
+    """返回「按关键词搜函数」的工具调用轮。"""
+    return ModelReply(
+        content=None,
+        tool_calls=[
+            ToolCall(
+                id="call_search_2",
+                name="search_notes",
+                arguments={"keyword": "函数", "limit": 3},
+            )
+        ],
+    )
+
+
+def _grounded_answer(cited_ids: list[str]) -> ModelReply:
+    """返回一条声称有引用的接地回答 JSON。"""
+    payload = {
+        "status": "answered",
+        "answer": "可变对象不能直接当默认参数，应该在函数里创建。",
+        "cited_ids": cited_ids,
+    }
+    return ModelReply(content=json.dumps(payload, ensure_ascii=False))
 
 
 def scenario_script(name: str) -> list[ModelReply]:
@@ -101,6 +158,82 @@ def scenario_script(name: str) -> list[ModelReply]:
                     )
                 ],
             )
+        ]
+    if name == "grounded_ok":
+        return [
+            _search_default_parameters(),
+            ModelReply(
+                content="（假模型草稿）默认参数如果用可变对象，会在多次调用间共享。"
+            ),
+            _grounded_answer(["ev_1"]),
+        ]
+    if name == "grounded_bad_citation":
+        return [
+            _search_default_parameters(),
+            ModelReply(content="（假模型草稿）草稿里先写一句，再去回答阶段补引用。"),
+            _grounded_answer(["ev_99"]),
+            _grounded_answer(["ev_1"]),
+        ]
+    if name == "grounded_fail":
+        return [
+            _search_default_parameters(),
+            ModelReply(content="（假模型草稿）这一次回答阶段两次都会输出坏格式。"),
+            ModelReply(content='{"status": "answered", "answer": "缺 cited_ids"}'),
+            ModelReply(content="这不是 JSON，第二次也故意写坏。"),
+        ]
+    if name == "insufficient":
+        return [
+            _search_functions(),
+            ModelReply(content="（假模型草稿）先搜到了几个片段，但不确定能否回答。"),
+            ModelReply(
+                content=(
+                    '{"status": "insufficient", '
+                    '"answer": "笔记里没有直接说明这个问题，我不能编造。", '
+                    '"cited_ids": []}'
+                )
+            ),
+        ]
+    if name == "plain_weather":
+        return [
+            ModelReply(
+                content=None,
+                tool_calls=[
+                    ToolCall(
+                        id="call_weather_1",
+                        name="get_weather",
+                        arguments={"city": "上海"},
+                    )
+                ],
+            ),
+            ModelReply(content="上海今天 25℃，晴。"),
+        ]
+    if name == "mixed":
+        return [
+            ModelReply(
+                content=None,
+                tool_calls=[
+                    ToolCall(
+                        id="call_weather_2",
+                        name="get_weather",
+                        arguments={"city": "上海"},
+                    ),
+                    ToolCall(
+                        id="call_search_3",
+                        name="search_notes",
+                        arguments={"keyword": "默认参数", "limit": 3},
+                    ),
+                ],
+            ),
+            ModelReply(
+                content="（假模型草稿）上海今天 25℃，晴；笔记里也提到函数的写法。"
+            ),
+            ModelReply(
+                content=(
+                    '{"status": "answered", '
+                    '"answer": "上海今天 25℃，晴。函数写法可以参考笔记里的片段。", '
+                    '"cited_ids": ["ev_1"]}'
+                )
+            ),
         ]
     raise ValueError(f"未知场景：{name}")
 
