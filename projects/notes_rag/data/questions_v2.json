@@ -1,0 +1,1151 @@
+{
+  "schema_version": 2,
+  "annotation_provenance": "前 30 题搬自 questions_v1.json（id 不变；原 q25~q30 是已暴露的 holdout，统一改为 dev，不再当留出）。2026-12-08 按 Day74 任务 B 补齐 30 道 v1 题的 type（每类 6 道 dev），新增 30 道 dev（q31~q60，每类 6 道）与 15 道新 holdout（q61~q75，每类 3 道）；最终 75 题 = 60 dev + 15 holdout，五类各 15 题。新 holdout 出完即冻结：不再改题面、不看这 15 道的检索结果、不拿它调切块或参数。",
+  "cases": [
+    {
+      "id": "q01",
+      "split": "dev",
+      "type": "keyword",
+      "question": "怎样把多条消息拼成一段文字，让每条消息各占一行？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 24 行：先用 `append` 收集到列表，最后用换行符 `join` 拼接。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 24,
+          "line_end": 24
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "split": "dev",
+      "type": "keyword",
+      "question": "字典里的键可能不存在时，怎样读取它，并指定默认值？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 38 行：使用 `d.get(\"k\", 默认值)`。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 38,
+          "line_end": 38
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "函数的可选参数需要一个默认列表时，笔记推荐怎样定义参数、在函数内初始化？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 50 行：参数默认值写 `None`，函数内用 `if x is None: x = []` 创建列表。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 50,
+          "line_end": 50
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "Pydantic 模型转出来的数据要提交给接口时，应该使用哪种转换方式？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 74 行：使用 `.model_dump(mode=\"json\")`，避免枚举仍是枚举对象。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 74,
+          "line_end": 74
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "不确定一个函数有哪些参数、怎么使用时，可以怎样查看说明？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 91 行：使用 `print(f.__doc__)` 或 `help(f)` 查看说明。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 91,
+          "line_end": 91
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "这份笔记建议每天花多少分钟复习 Python？",
+      "answerable": false,
+      "expected": "原文未涉及：所选笔记没有给出每天复习的分钟数。第 4 行只说明复习方法，不能据此推算时长；不编造答案或引用。",
+      "evidence": []
+    },
+    {
+      "id": "q07",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "想把记录按分数从高到低取前三条，再将对应的文字每条一行拼起来，需要组合笔记中的哪些写法？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 40～41 行与第 24 行：用 `sorted(xs, key=lambda x: x[\"score\"], reverse=True)[:3]` 排序取前三条；将对应文字用 `append` 收集到列表，再用 `\"\\n\".join(列表)` 拼接。回答与引用须覆盖排序取数、换行拼接两部分。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 40,
+          "line_end": 41
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 24,
+          "line_end": 24
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "检查外部数据结构时，怎样用 Pydantic 定义校验模型，又怎样查看这个模型交给大模型时的结构？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 71 行与第 78 行：用 `class X(BaseModel):` 配合类型注解定义校验模型，用 `.model_json_schema()` 查看模型结构。回答与引用须覆盖两部分。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 71,
+          "line_end": 71
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 78,
+          "line_end": 78
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "split": "dev",
+      "type": "keyword",
+      "question": "Pydantic 的 `.model_dump()` 与 `.model_dump_json()` 的返回形式有什么区别？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 73 行：前者转成字典，后者转成 JSON 字符串；不能把两者都说成字典或都说成字符串。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 73,
+          "line_end": 73
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "笔记中「可变默认参数」的踩坑案例，实际运行时打印了什么结果？",
+      "answerable": false,
+      "expected": "原文未涉及：全文未记录该案例的实际运行输出。第 113～120 行只是留空的踩坑模板；第 50 行虽给出推荐写法，也不能据此编造当时的打印结果。",
+      "evidence": []
+    },
+    {
+      "id": "q11",
+      "split": "dev",
+      "type": "keyword",
+      "question": "消息列表为空时，用换行符 join 拼接会得到什么？会不会留下多余的换行符？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 26 行：`\"\\n\".join([])` 得到空字符串，不会多出分隔符或换行符。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 26,
+          "line_end": 26
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "想从数值列表中先挑出符合条件的元素，再把选中的元素都乘以 2，笔记分别给出了哪两种列表写法？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 35～36 行：筛选用 `[x for x in xs if 条件]`；逐项变换用 `[x * 2 for x in xs]`，第二步应作用于筛选后的列表。回答须覆盖筛选和变换两个要点。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 35,
+          "line_end": 36
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "统计一批消息中每个词出现的次数时，怎样更新词 w 的计数，让第一次出现的词也能从 1 开始？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 37 行：使用 `counts[w] = counts.get(w, 0) + 1`，读取不到现有计数时按 0 处理，再加 1 写回。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 37,
+          "line_end": 37
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "记录中某个键必须存在，缺失时希望立即报错，不采用默认值，笔记建议怎样读取？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 39 行：使用 `d[\"k\"]` 直接取值，让缺少必需键的问题当场暴露；不能改成用默认值掩盖缺失。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 39,
+          "line_end": 39
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "split": "dev",
+      "type": "keyword",
+      "question": "排序字段名由参数 field 传入时，key 应怎样取出每条记录对应字段的值？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 42 行：使用 `key=lambda x: x[field]`，按传入的字段名读取值，而不是把字段名固定为 score。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 42,
+          "line_end": 42
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "笔记中的函数签名怎样标注 query、top_k 和返回值的类型？如果调用时要覆盖可省略参数的默认值，推荐用什么方式写清参数名？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 51 行给出 `def f(query: str, top_k: int = 5) -> list[str]:`，query 为字符串，top_k 为默认 5 的整数，返回字符串列表。第 49 行推荐调用时用参数名明确传值，例如对该签名写 `f(query, top_k=10)`。回答与引用须覆盖类型签名和具名覆盖默认值两部分。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 49,
+          "line_end": 49
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 51,
+          "line_end": 51
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "自定义对象直接 print 时想给人看清楚，放进列表调试时又想显示字段，分别该写什么方法？前一个方法应返回什么？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 60～61 行：面向人的打印格式用 `__str__`，应 return 字符串而非在方法内部 print；调试或放进列表时清楚显示对象用 `__repr__`，可写成 `X(a=1, b=2)` 的样子。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 60,
+          "line_end": 61
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "两个类有一部分初始化代码重复时，笔记给出的复用写法是什么，子类怎样调用父类初始化？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 64 行：用 `class B(A):` 继承复用代码，并在子类中通过 `super().__init__(...)` 调用父类初始化。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 64,
+          "line_end": 64
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "几种不同的任务对象都要被同一个循环执行，笔记建议各个类提供什么方法，外层怎样处理？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 65 行：各个类实现同名的 `run()` 方法，外层用一个循环统一调用各对象的该方法。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 65,
+          "line_end": 65
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "用 Pydantic 描述外部数据时，一个列表字段希望允许省略，另一个字段只允许固定几个值，分别采用什么写法？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 72 行：列表字段使用 `= Field(default_factory=list)` 提供默认值；第 76 行：固定几个值用 `class X(StrEnum)` 定义枚举。回答与引用须覆盖默认列表和固定取值两部分。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 72,
+          "line_end": 72
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 76,
+          "line_end": 76
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "函数的参数个数不确定时，笔记列出的两种写法是什么？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 53 行：参数个数不确定时可使用 `*args` 或 `**kwargs`；回答须列出这两种写法，不把该行当作已经展开讲解其完整用法。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 53,
+          "line_end": 53
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "编写这份笔记时，实际运行示例的 Python 完整版本号是多少？",
+      "answerable": false,
+      "expected": "原文未涉及：固定全文没有记录当时实际运行示例的 Python 完整版本号。第 76 行虽出现 StrEnum，也不能据此确定运行环境的具体版本。",
+      "evidence": []
+    },
+    {
+      "id": "q23",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "笔记中的词频统计方案处理十万条消息，实测耗时多少毫秒？",
+      "answerable": false,
+      "expected": "原文未涉及：第 37 行只给出词频更新写法，固定全文没有记录十万条消息的测试数据、环境或实测耗时，不能从一行代码推算具体毫秒数。",
+      "evidence": []
+    },
+    {
+      "id": "q24",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "外部 JSON 校验失败后，这份笔记规定最多重试几次、每次等待多少秒？",
+      "answerable": false,
+      "expected": "原文未涉及：第 71、75、77 行分别涉及校验模型、读取 JSON 和错误分类，固定全文未规定校验失败后的重试次数或等待时间；不能自行补出重试策略。",
+      "evidence": []
+    },
+    {
+      "id": "q25",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "字符串里可能带有看不见的换行或空格，笔记建议怎样把它的表示打印出来以便检查？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 28 行：使用 `print(repr(s))`，或用 `f\"{s!r}\"` 得到字符串的表示，以便检查不可见字符。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 28,
+          "line_end": 28
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "split": "dev",
+      "type": "keyword",
+      "question": "希望自定义对象能像列表一样通过 len(对象) 获取长度，类中要实现哪个方法？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 62 行：在类中实现 `__len__`，使 `len(对象)` 能够使用。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 62,
+          "line_end": 62
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "拿到一段 JSON 字符串后，怎样直接创建 Pydantic 对象？校验报错时，从哪里辨认是缺字段、类型不对还是枚举值不合法？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 75 行：调用 `.model_validate_json(raw)` 从 JSON 字符串创建对象；第 77 行：查看报错中的 `type=`，如 `missing`、`string_type`、`enum`，辨认问题类别。回答与引用须覆盖创建对象和识别错误类别两部分。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 75,
+          "line_end": 75
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 77,
+          "line_end": 77
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "工具脚本既要能直接运行，又要供其他文件导入使用，入口应怎样保护？另一个文件怎样导入模块或其中的 format_tool？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 84～85 行：把直接运行的入口放在 `if __name__ == \"__main__\":` 下；其他文件可写 `import day04_helpers` 导入模块，或 `from day04_helpers import format_tool` 导入其中的函数。回答须覆盖入口保护和导入方式。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 84,
+          "line_end": 85
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "不知道对象 x 有哪些成员，想列出不以下划线开头的名字，笔记给出的写法是什么？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 92 行：使用 `[n for n in dir(x) if not n.startswith(\"_\")]`，从 dir(x) 的名字中排除以下划线开头的项。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 92,
+          "line_end": 92
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "导入另一个 Python 文件时出现循环导入，这份笔记给出了什么排查和解决步骤？",
+      "answerable": false,
+      "expected": "原文未涉及：第 85 行只给出普通模块导入和函数导入的写法，固定全文没有循环导入的排查或解决步骤；不能把一般 Python 经验当作笔记中已提供的依据。",
+      "evidence": []
+    },
+    {
+      "id": "q31",
+      "split": "dev",
+      "type": "keyword",
+      "question": "想要列表的前 3 个元素，或者跳过前 3 个元素，速查表给出的切片写法分别是什么？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 43 行：取前几个用 `xs[:3]`，跳过前几个用 `xs[3:]`。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 43,
+          "line_end": 43
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "split": "dev",
+      "type": "keyword",
+      "question": "四类块的真实取值里，第 1 块（开场）的 `role`、`content`、`reasoning_content` 分别是什么？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 80～82 行：开场块 `role` 为 `\"assistant\"`，`content` 为 `null`，`reasoning_content` 为 `\"\"`；`finish_reason` 与 `usage` 也都是 `null`。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 80,
+          "line_end": 82
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "四类块里，最后一块（收尾）的 `content`、`finish_reason`、`usage` 分别取什么值？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 80～85 行：收尾块 `content` 为 `\"\"`，`finish_reason` 为 `\"stop\"`，`usage` 有值（记着完整用量统计）。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 80,
+          "line_end": 85
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "split": "dev",
+      "type": "keyword",
+      "question": "`finish_reason` 取 `\"length\"` 表示什么？这种结束能不能当成完整回答存起来？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 141～143 行：`\"length\"` 表示回答被 `max_tokens` 截断，不是正常结束，半截回答不该当成完整回答保存。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 141,
+          "line_end": 143
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "split": "dev",
+      "type": "keyword",
+      "question": "`parser.add_argument(\"--live\", action=\"store_true\")` 中 `action=\"store_true\"` 的作用是什么？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 456 行：命令行里出现 `--live` 就是 `True`，不出现就是 `False`，该参数不需要再跟值。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 456,
+          "line_end": 456
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "split": "dev",
+      "type": "keyword",
+      "question": "文件被别的文件 `import` 时，`if __name__ == \"__main__\":` 下面的代码会不会执行？为什么？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 464～465 行：被导入时 `__name__` 的值是模块名而不是 `\"__main__\"`，所以判断不成立，下面的 `main()` 不会执行。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 464,
+          "line_end": 465
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "如果排序或取数的规则由调用方决定，笔记建议函数参数怎样接收这个规则？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 52 行：用 `key=` 收一个函数，函数里使用调用者传进来的参数（如字段名）来决定怎么排序、怎么取数。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 52,
+          "line_end": 52
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "一个工具脚本既要能单独执行，又要在被测试文件加载时不跑主流程，入口处要加什么保护？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 84 行：把直接运行的入口放到 `if __name__ == \"__main__\":` 下；这样文件被导入时，这段主流程不会跟着执行。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 84,
+          "line_end": 84
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "另一个文件只需要工具脚本里的某个函数、不想写模块名前缀，应该怎样导入？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 85 行：用 `from day04_helpers import format_tool` 只导入这个函数；要整个模块则写 `import day04_helpers`。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 85,
+          "line_end": 85
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "流式响应一块一块到达时，最后要拼成整段回答，应该把每一块里的哪个字段依次累加？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 136 行：累加 `delta.content`；流式里没有 `message` 字段，不能读 `.message.content`。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 136,
+          "line_end": 136
+        }
+      ]
+    },
+    {
+      "id": "q41",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "流式回答里有些块没有新增正文，直接把它们都拼起来会怎样、代码里应加什么判断？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 137～138 行：`content` 可能是 `None` 或 `\"\"`，要先判断有内容（如 `if piece:`）才打印或拼接，否则会拼进大量空串、多走很多无用块。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 137,
+          "line_end": 138
+        }
+      ]
+    },
+    {
+      "id": "q42",
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "流式与非流式在读取回复时用的字段名有什么不同？这为什么是最常见的错？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 71～72 行：流式读 `delta`（这一块新多出来的增量），非流式读 `message`（完整的一句）；字段名和含义都不一样，混用是最常见的错。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 71,
+          "line_end": 72
+        }
+      ]
+    },
+    {
+      "id": "q43",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "先从一批记录里筛出符合条件的，再按分数从高到低取前三条，笔记给出的两步写法是什么？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 35 行与第 40～41 行：先用 `[x for x in xs if 条件]` 筛选；再用 `sorted(xs, key=lambda x: x[\"score\"], reverse=True)[:3]` 排序并取前三条。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 35,
+          "line_end": 35
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 40,
+          "line_end": 41
+        }
+      ]
+    },
+    {
+      "id": "q44",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "对每个元素做一次变换得到新列表，再按某个字段降序取前 N 个，需要组合哪两处写法？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 36 行与第 40～41 行：用 `[x * 2 for x in xs]` 生成变换后的列表；再用 `sorted(..., key=lambda x: x[\"score\"], reverse=True)[:N]` 排序取前 N 个。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 36,
+          "line_end": 36
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 40,
+          "line_end": 41
+        }
+      ]
+    },
+    {
+      "id": "q45",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "用 Pydantic 先校验外部数据，再把对象转成能直接发给接口的形式，分别用什么写法？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 71 行与第 74 行：用 `class X(BaseModel):` 加类型注解定义校验模型；用 `.model_dump(mode=\"json\")` 转成 JSON 兼容的值，否则枚举仍是枚举对象。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 71,
+          "line_end": 71
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 74,
+          "line_end": 74
+        }
+      ]
+    },
+    {
+      "id": "q46",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "从一段 JSON 字符串创建并校验 Pydantic 对象后，要提交给接口还应调用哪个转换方法？",
+      "answerable": true,
+      "expected": "`notes/python-notes.md` 第 75 行与第 74 行：先用 `.model_validate_json(raw)` 从 JSON 字符串创建并校验对象；提交前用 `.model_dump(mode=\"json\")` 转成 JSON 兼容的值。",
+      "evidence": [
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 74,
+          "line_end": 74
+        },
+        {
+          "source": "notes/python-notes.md",
+          "line_start": 75,
+          "line_end": 75
+        }
+      ]
+    },
+    {
+      "id": "q47",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "流式块里正文和工具调用分别放在 `delta` 的哪两个字段？读流式增量与非流式完整回复分别看哪个对象？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 61～66 行与第 71～72 行：正文取 `delta.content`，工具调用取 `delta.tool_calls`；流式读 `delta`（增量），非流式读 `message`（完整一句），字段名和含义都不同。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 61,
+          "line_end": 66
+        },
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 71,
+          "line_end": 72
+        }
+      ]
+    },
+    {
+      "id": "q48",
+      "split": "dev",
+      "type": "multi_hop",
+      "question": "流式结束时，判断是否要调用工具、以及从哪里辨认这种结束，涉及 `delta` 和 `finish_reason` 的哪些值？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 65 行与第 126～127 行：工具调用的新增内容在 `delta.tool_calls`；`finish_reason=\"tool_calls\"` 表示模型要调用工具，`\"stop\"` 才是正常说完。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 65,
+          "line_end": 65
+        },
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 126,
+          "line_end": 127
+        }
+      ]
+    },
+    {
+      "id": "q49",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "`check_env.py` 逐行讲解的关卡表里，前四关分别覆盖什么主题、对应哪些 Day？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 14～17 行：第 1 关常量与字典（Day 2）、第 2 关函数与类型注解（Day 3）、第 3 关循环/解包与异常（Day 2、Day 5）、第 4 关字符串/切片与推导式（Day 2）。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 14,
+          "line_end": 17
+        }
+      ]
+    },
+    {
+      "id": "q50",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "关卡表里第 5 到第 8 关的主题、代码行范围和难度分别是什么？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 18～21 行：第 5 关返回多个值（140~168 行，入门）、第 6 关读文件与编码（171~186 行，中等）、第 7 关调用第三方库（188~230 行，中等）、第 8 关命令行参数与入口（233~270 行，入门）。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 18,
+          "line_end": 21
+        }
+      ]
+    },
+    {
+      "id": "q51",
+      "split": "dev",
+      "type": "keyword",
+      "question": "信封层的 `usage` 在哪一块有值？流中断拿不到完整用量时，为什么不能把缺失当成零？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 107 行与第 113 行：本次样本 `usage` 在最后一块有值，是本次的 token 账；完整生成量要在生成结束后统计，流中断可能拿不到完整用量，不能把缺失当成零。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 107,
+          "line_end": 107
+        },
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 113,
+          "line_end": 113
+        }
+      ]
+    },
+    {
+      "id": "q52",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "信封层的字段里，哪些每块都有？`choices` 为什么可能为空列表？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 100～108 行与第 139 行：`id`、`object`、`created`、`model` 每块都有，`system_fingerprint` 本次样本每块都有；`choices` 也是每块都有但可能为空列表——只带用量、没有候选的事件里它就是空列表，它是候选回复数组。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 100,
+          "line_end": 108
+        },
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 139,
+          "line_end": 139
+        }
+      ]
+    },
+    {
+      "id": "q53",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "`卡住了怎么办` 里的六招，按顺序分别是哪六招？",
+      "answerable": true,
+      "expected": "`notes/卡住了怎么办.md` 第 24、48、66、79、91、103 行的小节标题：①读报错的最后一行 ②打印中间结果 ③看字符串用 repr ④写最小复现 ⑤检查返回值有没有接住 ⑥问对象自己。",
+      "evidence": [
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 24,
+          "line_end": 24
+        },
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 48,
+          "line_end": 48
+        },
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 66,
+          "line_end": 66
+        },
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 79,
+          "line_end": 79
+        },
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 91,
+          "line_end": 91
+        },
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 103,
+          "line_end": 103
+        }
+      ]
+    },
+    {
+      "id": "q54",
+      "split": "dev",
+      "type": "list_table_code",
+      "question": "六招中的第 6 招叫什么？它给出哪几个查询写法？",
+      "answerable": true,
+      "expected": "`notes/卡住了怎么办.md` 第 103～112 行：第 6 招「问对象自己」，给出 `print(f.__doc__)`、`help(f)`、`[n for n in dir(x) if not n.startswith(\"_\")]`、`print(type(x))` 四个写法。",
+      "evidence": [
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 103,
+          "line_end": 112
+        }
+      ]
+    },
+    {
+      "id": "q55",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "把本地 Python 服务部署到 Kubernetes 时，笔记给出的镜像名、端口和 Deployment 配置是什么？",
+      "answerable": false,
+      "expected": "原文未涉及：四份笔记都没有 Kubernetes/Deployment 的配置内容；`notes/check_env逐行讲解.md` 只讲本机环境自检，不能据此给出部署清单。",
+      "evidence": []
+    },
+    {
+      "id": "q56",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "四份笔记里哪一份记录了用 React 编写聊天界面组件的代码结构？",
+      "answerable": false,
+      "expected": "原文未涉及：四份笔记都没有前端框架内容，也没有 React 组件示例；流式笔记只讲服务端返回的块结构。",
+      "evidence": []
+    },
+    {
+      "id": "q57",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "给数据库账号授予只读权限的 SQL 语句，笔记是怎么写的？",
+      "answerable": false,
+      "expected": "原文未涉及：笔记没有数据库或授权语句的内容；环境自检讲解只涉及 `.env`、`.gitignore` 与包导入，不涉及数据库权限。",
+      "evidence": []
+    },
+    {
+      "id": "q58",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "把 MP4 视频转码成 HLS 切片时，笔记推荐用什么命令、什么码率？",
+      "answerable": false,
+      "expected": "原文未涉及：四份笔记都没有视频处理、ffmpeg 或码率配置的内容。",
+      "evidence": []
+    },
+    {
+      "id": "q59",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "笔记里 Kubernetes 的 liveness/readiness 探针配置的超时秒数是多少？",
+      "answerable": false,
+      "expected": "原文未涉及：笔记没有 Kubernetes 探针或任何集群配置内容，不能给出超时秒数。",
+      "evidence": []
+    },
+    {
+      "id": "q60",
+      "split": "dev",
+      "type": "no_answer",
+      "question": "笔记用哪个 React Hook 管理流式消息状态，示例代码在哪个文件？",
+      "answerable": false,
+      "expected": "原文未涉及：笔记没有 React Hook 或前端状态管理内容；流式相关笔记只讨论 `chunk` 字段与拼接写法。",
+      "evidence": []
+    },
+    {
+      "id": "q61",
+      "split": "holdout",
+      "type": "keyword",
+      "question": "`raw.startswith(b\"\\xef\\xbb\\xbf\")` 这段检查在确认什么？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 214 行：检查文件开头有没有 BOM——Windows 记事本把 UTF-8 存成带 BOM 时可能加上的三个字节。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 214,
+          "line_end": 214
+        }
+      ]
+    },
+    {
+      "id": "q62",
+      "split": "holdout",
+      "type": "keyword",
+      "question": "`key, _, value = stripped.partition(\"=\")` 为什么不用 `split(\"=\")` 来切配置行？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 238～240 行：`partition(\"=\")` 只按第一个等号切成三部分；值里可能还有等号，`split` 会切碎，`partition` 更安全。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 238,
+          "line_end": 240
+        }
+      ]
+    },
+    {
+      "id": "q63",
+      "split": "holdout",
+      "type": "keyword",
+      "question": "`finish_reason` 取 `\"stop\"`、`\"length\"`、`\"tool_calls\"` 分别代表什么？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 127 行：`\"stop\"` 正常说完、`\"length\"` 被 `max_tokens` 截断、`\"tool_calls\"` 表示要调用工具。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 127,
+          "line_end": 127
+        }
+      ]
+    },
+    {
+      "id": "q64",
+      "split": "holdout",
+      "type": "paraphrase",
+      "question": "配置值里混进中文标点时，自检代码怎样把混入的字符找出来？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 243～248 行：用列表推导式 `[char for char in SUSPICIOUS_PUNCTUATION if char in value]` 遍历可疑标点集合，挑出出现在值里的字符，有命中就记一条问题。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 243,
+          "line_end": 248
+        }
+      ]
+    },
+    {
+      "id": "q65",
+      "split": "holdout",
+      "type": "paraphrase",
+      "question": "配置值两侧多了一对单引号或双引号时，自检会报告什么提示？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 262～263 行：当值长度至少 2、首尾字符相同且在 `\"'` 中时，提示该行的值被引号包着，建议去掉引号。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 262,
+          "line_end": 263
+        }
+      ]
+    },
+    {
+      "id": "q66",
+      "split": "holdout",
+      "type": "paraphrase",
+      "question": "环境变量存在但值是空字符串时，怎样处理才能让 SDK 走默认地址？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 396～399 行：读取后加 `or None`；空字符串是假值会变成 `None`，SDK 就会用自己的默认地址。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 396,
+          "line_end": 399
+        }
+      ]
+    },
+    {
+      "id": "q67",
+      "split": "holdout",
+      "type": "multi_hop",
+      "question": "检查 `.env` 开头的 BOM 并按 UTF-8 解码，需要先调哪个方法拿字节、用什么字节序列判断、再怎样解码？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 212～214 行与第 218～221 行：先 `read_bytes()` 得到 `bytes`，用 `startswith(b\"\\xef\\xbb\\xbf\")` 查 BOM；再用 `decode(\"utf-8-sig\", errors=\"replace\")` 解码，`utf-8-sig` 会去掉 BOM，`errors=\"replace\"` 遇到坏字节不抛异常。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 212,
+          "line_end": 214
+        },
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 218,
+          "line_end": 221
+        }
+      ]
+    },
+    {
+      "id": "q68",
+      "split": "holdout",
+      "type": "multi_hop",
+      "question": "`check_packages` 怎样按字符串动态导入包、取版本号，并在缺包时记录？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 159 行、第 163 行与第 165～167 行：用 `__import__(import_name)` 动态导入；用 `getattr(module, \"__version__\", \"unknown\")` 取版本（没有就记 unknown）；`except ImportError` 时把包名 `append` 到 `missing`。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 159,
+          "line_end": 159
+        },
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 163,
+          "line_end": 163
+        },
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 165,
+          "line_end": 167
+        }
+      ]
+    },
+    {
+      "id": "q69",
+      "split": "holdout",
+      "type": "multi_hop",
+      "question": "流式循环里为什么先收 `usage` 再判断 `choices`？收尾块的 `usage` 里实际有哪些字段？",
+      "answerable": true,
+      "expected": "`notes/流式块解剖.md` 第 139～140 行与第 171～178 行：先遇到 `chunk.usage is not None` 就记下用量，再用 `if not chunk.choices: continue` 跳过空候选，避免漏掉只带用量的事件；收尾块 `usage` 含 `completion_tokens`、`prompt_tokens`、`total_tokens`、`completion_tokens_details.reasoning_tokens` 及 prompt 缓存命中/未命中数。",
+      "evidence": [
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 139,
+          "line_end": 140
+        },
+        {
+          "source": "notes/流式块解剖.md",
+          "line_start": 171,
+          "line_end": 178
+        }
+      ]
+    },
+    {
+      "id": "q70",
+      "split": "holdout",
+      "type": "list_table_code",
+      "question": "`ROOT = Path(__file__).parent` 这一行在讲解里被拆成哪三个知识点？",
+      "answerable": true,
+      "expected": "`notes/check_env逐行讲解.md` 第 50～54 行：`__file__` 是当前文件路径；`Path(...)` 把字符串变成可用 `/` 拼的路径对象；`.parent` 取上一级目录，所以 `ROOT` 是文件所在文件夹。",
+      "evidence": [
+        {
+          "source": "notes/check_env逐行讲解.md",
+          "line_start": 50,
+          "line_end": 54
+        }
+      ]
+    },
+    {
+      "id": "q71",
+      "split": "holdout",
+      "type": "list_table_code",
+      "question": "`s = \"a\\\\nb\"` 这个例子中，`s.count(\"\\n\")` 输出几？它说明字符串里实际是什么？",
+      "answerable": true,
+      "expected": "`notes/卡住了怎么办.md` 第 71～74 行：`s.count(\"\\n\")` 输出 `0`，说明字符串里没有真正的换行，只有反斜杠和字母 n；所以 `print(s)` 看起来像换行，`repr(s)` 才露馅。",
+      "evidence": [
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 71,
+          "line_end": 74
+        }
+      ]
+    },
+    {
+      "id": "q72",
+      "split": "holdout",
+      "type": "list_table_code",
+      "question": "20 分钟规则里「没有进展」的定义是什么？按顺序有哪三步行动？",
+      "answerable": true,
+      "expected": "`notes/卡住了怎么办.md` 第 130～136 行：定义是「不能说出『我现在怀疑问题在 A，因为 B』」；三步为：六招没试全先试、都试过按模板去问、解决后在交付物写观察由 AI 维护 `FAILURES.md`。",
+      "evidence": [
+        {
+          "source": "notes/卡住了怎么办.md",
+          "line_start": 130,
+          "line_end": 136
+        }
+      ]
+    },
+    {
+      "id": "q73",
+      "split": "holdout",
+      "type": "no_answer",
+      "question": "笔记里有没有给出用 Helm chart 部署 Python 服务的 values 配置？",
+      "answerable": false,
+      "expected": "原文未涉及：四份笔记没有 Helm、Kubernetes 或集群部署内容，不能给出 values 配置。",
+      "evidence": []
+    },
+    {
+      "id": "q74",
+      "split": "holdout",
+      "type": "no_answer",
+      "question": "React 里用 `useEffect` 订阅流式响应的依赖数组，笔记是怎么写的？",
+      "answerable": false,
+      "expected": "原文未涉及：笔记没有 React/useEffect 或前端订阅示例；流式笔记只讲服务端块结构。",
+      "evidence": []
+    },
+    {
+      "id": "q75",
+      "split": "holdout",
+      "type": "no_answer",
+      "question": "笔记记录的 Redis `maxmemory` 与淘汰策略配置是什么？",
+      "answerable": false,
+      "expected": "原文未涉及：四份笔记没有 Redis、缓存或内存淘汰策略的内容。",
+      "evidence": []
+    }
+  ]
+}

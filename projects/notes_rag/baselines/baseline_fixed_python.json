@@ -1,0 +1,1362 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-05T22:51:26+08:00",
+  "scope": "python",
+  "corpus_paths": [
+    "notes/python-notes.md"
+  ],
+  "corpus_snapshot_sha256": "d4afa48f21a1661318070c43d8a637ed2e4839d90c3d2f23fc0d0ce9bdbc1b0c",
+  "question_set": "projects/notes_rag/data/questions_v1.json",
+  "question_set_sha256": "46b7b4312e2597f73a9a0cb6c906e30bfe4e9cfc861f5b0c687b15139613ee2b",
+  "chunk_mode": "fixed",
+  "chunk_params": {
+    "chunk_lines": 8,
+    "overlap_lines": 2
+  },
+  "chunk_count": 23,
+  "k": 3,
+  "case_count": 24,
+  "modes": {
+    "vector": {
+      "summary": {
+        "total": 24,
+        "answerable_count": 19,
+        "no_answer_count": 5,
+        "mean_hit": 0.8947368421052632,
+        "mean_recall": 0.8157894736842105,
+        "mean_precision": 0.4385964912280701,
+        "no_answer_with_candidates": 5
+      },
+      "cases": {
+        "q01": {
+          "ranked_ids": [
+            "notes/python-notes.md#L13-L20",
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L19-L26"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q02": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q03": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q04": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q05": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L43-L50"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L85-L92",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q06": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L43-L50"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q07": {
+          "ranked_ids": [
+            "notes/python-notes.md#L13-L20",
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L19-L26"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q08": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q09": {
+          "ranked_ids": [
+            "notes/python-notes.md#L73-L80",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L67-L74"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q10": {
+          "ranked_ids": [
+            "notes/python-notes.md#L109-L116",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q11": {
+          "ranked_ids": [
+            "notes/python-notes.md#L25-L32",
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L13-L20"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q12": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q13": {
+          "ranked_ids": [
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q14": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L127-L134",
+            "notes/python-notes.md#L121-L128"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "q15": {
+          "ranked_ids": [
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q16": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q17": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L62",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L62",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q18": {
+          "ranked_ids": [
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L55-L62",
+            "notes/python-notes.md#L1-L8"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q19": {
+          "ranked_ids": [
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L55-L62",
+            "notes/python-notes.md#L85-L92"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q20": {
+          "ranked_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "q21": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q22": {
+          "ranked_ids": [
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L43-L50"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q23": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q24": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L121-L128"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        }
+      }
+    },
+    "keyword": {
+      "summary": {
+        "total": 24,
+        "answerable_count": 19,
+        "no_answer_count": 5,
+        "mean_hit": 0.8421052631578947,
+        "mean_recall": 0.8157894736842105,
+        "mean_precision": 0.4385964912280701,
+        "no_answer_with_candidates": 5
+      },
+      "cases": {
+        "q01": {
+          "ranked_ids": [
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L13-L20",
+            "notes/python-notes.md#L1-L8"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "q02": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q03": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L85-L92"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q04": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80",
+            "notes/python-notes.md#L13-L20"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q05": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L85-L92"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L85-L92",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q06": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L19-L26"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q07": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L13-L20",
+            "notes/python-notes.md#L7-L14"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "q08": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q09": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q10": {
+          "ranked_ids": [
+            "notes/python-notes.md#L109-L116",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L43-L50"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q11": {
+          "ranked_ids": [
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L13-L20",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q12": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q13": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q14": {
+          "ranked_ids": [
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q15": {
+          "ranked_ids": [
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L31-L38"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q16": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L1-L8"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q17": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L62",
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L62",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q18": {
+          "ranked_ids": [
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L1-L8"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q19": {
+          "ranked_ids": [
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L85-L92",
+            "notes/python-notes.md#L79-L86"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q20": {
+          "ranked_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "q21": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L85-L92"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q22": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L19-L26"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q23": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L7-L14"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q24": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        }
+      }
+    },
+    "hybrid": {
+      "summary": {
+        "total": 24,
+        "answerable_count": 19,
+        "no_answer_count": 5,
+        "mean_hit": 0.8421052631578947,
+        "mean_recall": 0.8157894736842105,
+        "mean_precision": 0.4385964912280701,
+        "no_answer_with_candidates": 5
+      },
+      "cases": {
+        "q01": {
+          "ranked_ids": [
+            "notes/python-notes.md#L13-L20",
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L1-L8"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "q02": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q03": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L85-L92"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q04": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80",
+            "notes/python-notes.md#L13-L20"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q05": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L43-L50"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L85-L92",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q06": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q07": {
+          "ranked_ids": [
+            "notes/python-notes.md#L13-L20",
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L1-L8"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "q08": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q09": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L91-L98",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q10": {
+          "ranked_ids": [
+            "notes/python-notes.md#L109-L116",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L43-L50"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q11": {
+          "ranked_ids": [
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L25-L32",
+            "notes/python-notes.md#L13-L20"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L19-L26",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q12": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L43-L50"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q13": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L38",
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q14": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L127-L134"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q15": {
+          "ranked_ids": [
+            "notes/python-notes.md#L37-L44",
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L37-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q16": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L1-L8"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q17": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L62",
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L62",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 2,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          }
+        },
+        "q18": {
+          "ranked_ids": [
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L55-L62"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q19": {
+          "ranked_ids": [
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L85-L92",
+            "notes/python-notes.md#L55-L62"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L61-L68"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q20": {
+          "ranked_ids": [
+            "notes/python-notes.md#L43-L50",
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L25-L32"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L74",
+            "notes/python-notes.md#L73-L80"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "q21": {
+          "ranked_ids": [
+            "notes/python-notes.md#L49-L56",
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L43-L50"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L49-L56"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          }
+        },
+        "q22": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L91-L98"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q23": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L7-L14",
+            "notes/python-notes.md#L61-L68"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "q24": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L8",
+            "notes/python-notes.md#L61-L68",
+            "notes/python-notes.md#L67-L74"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          }
+        }
+      }
+    }
+  }
+}

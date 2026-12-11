@@ -243,7 +243,7 @@ def search(query: str, k: int = 5, mode: str = "hybrid") -> list[dict]:
 | Day71 | 一句话定位、用户旅程、两个项目架构、MVP 边界、复用决策 | 从「学过」到「两个产品」的定位与边界 | 约 1/2 天 | Day71 要点 + 口答验收 |
 | Day72 | agent 最小可运行：MCP client、工具表、证据池、假模型、trace v1 | 工具注册与 agent 循环接线 | 约 1 天 | agent 可跑 `--fake` |
 | Day73 | agent 两种回答模式、引用校验、失败路径、离线测试、6 场景端到端 | 回答模式与错误恢复 | 约 1 天 | 完整 agent 链路 + 测试 + 评测记录 |
-| Day74 | RAG 项目：打包复用、切块升级、评测脚本、扩展题集与冻结留出 | 切块与评测设计 | 约 1 天 | `projects/notes_rag/` 可跑基线 |
+| Day74 | RAG 项目：打包复用、切块升级、评测脚本、扩展题集与冻结留出 | 切块与评测设计 | 约 1 天 | `projects/notes_rag/` 可跑基线（[题目说明](demos/day74/day74_题目说明.md)、[记录](demos/day74/day74_记录.md)） |
 | Day75 | RAG 项目：关键词/向量/融合对照、分题型指标、错误分析、报告 | 对照实验与结论边界 | 约 1 天 | 评测报告与结论 |
 | Day76 | 作品集材料：两个 README、架构图、取舍与数据、3 分钟提纲 | 讲清两个项目与边界 | 约 1/2 天 | 两份项目 README + 口头提纲 |
 | Day77 | 阶段变式、口头三件套、HANDOFF、收尾检查 | 阶段验收与交接 | 约 1/2 天 | HANDOFF + 验收记录 |
@@ -301,7 +301,7 @@ def search(query: str, k: int = 5, mode: str = "hybrid") -> list[dict]:
 |---|---|---|
 | Day72 | agent 最小可运行：启动 MCP client、把 `tools/list` 变成模型能用的工具、执行 `call_tool`、回填、假模型下跑通；trace v1（[题目说明](demos/day72/day72_题目说明.md)、[MCP client 演示](demos/day72/day72_mcp_client_demo.py)） | `--fake` 能跑；trace 有 request/tool/final 步骤；坏参数不崩；至少 2 个离线测试通过。2026-12-02 通过：检查器 6/6、pytest 4 passed、`--fake` 跑通 |
 | Day73 | agent 两种回答模式：日常直接自然语言；笔记走证据池→JSON→引用校验→渲染；失败路径、trace、pytest；6 个固定场景真实运行（[题目说明](demos/day73/day73_题目说明.md)、[回答模式演示](demos/day73/day73_answer_modes_demo.py)） | 6 场景通过；日常不套 JSON；伪造引用被拒；`insufficient` 不编；trace 能解释「为什么这么答」；pytest 全绿。2026-12-04 通过：检查器 6/6、pytest 12 passed、ruff 全过、`--fake` grounded 跑通 |
-| Day74 | RAG 项目 v1：复用 Week05/06 打包、切块升级、评测脚本、扩展题集与冻结留出（按 [提升方案](../../projects/notes_rag/PLAN.md) 第 1～4 步） | 同一题集下能跑出旧切块 vs 新切块的基线；题集覆盖 5 类题型；留出题未被偷看；离线测试通过 |
+| Day74 | RAG 项目 v1：复用 Week05/06 打包、切块升级、评测脚本、扩展题集与冻结留出（按 [提升方案](../../projects/notes_rag/PLAN.md) 第 1～4 步；[题目说明](demos/day74/day74_题目说明.md)、[记录模板](demos/day74/day74_记录.md)） | 同一题集下能跑出旧切块 vs 新切块的基线；题集覆盖 5 类题型；留出题未被偷看；离线测试通过 |
 | Day75 | RAG 项目 v2：keyword/vector/hybrid 对照、分题型指标、错误分类、成本延迟、结论 | 至少一组控制变量对比；指标与样本量写清；错误分类带例子；结论含边界；负结论如实写 |
 | Day76 | 作品集材料：两个项目 README（定位、架构图、运行方式、取舍与数据、已知缺陷、下一步）、3 分钟口头提纲、一条可演示轨迹 | 别人照 README 能跑 agent 的 `--fake` 和 RAG 项目的离线评测；数字真实、边界诚实；口头能讲清一个取舍与一个故障 |
 | Day77 | 阶段变式、口头三件套、HANDOFF、收尾检查（ruff/format/pytest/清理/提交） | 变式与口头通过；HANDOFF 含五块；提交信息带验证证据；不 push |
@@ -315,7 +315,7 @@ Day72 前先做 Week09 复验，Day73 前先做 Week08 复验，Day74 前先做 
 |---|---|---|---|
 | Day72 开工前 | Week09 闭卷复验：MCP 三角色、schema、失败形态、传输、宿主停止（2026-12-01 已通过） | 10～15 分钟 | [Week09 复验](demos/shared/week09_review.md) |
 | Day73 开工前 | Week08 闭卷复验：规则判分、裁判、测量三件套（2026-12-03 已通过） | 10～15 分钟 | [Week08 复验](demos/shared/week08_review.md) |
-| Day74 开工前 | Week05/06 闭卷复验：RAG 链路、引用校验边界、开发/留出集（不记得链路先跑 [RAG 复习演示](demos/shared/rag_flow_review_demo.py)） | 10～15 分钟 | [RAG 复验](demos/shared/rag_review.md) |
+| Day74 开工前 | Week05/06 闭卷复验：RAG 链路、引用校验边界、开发/留出集（不记得链路先跑 [RAG 复习演示](demos/shared/rag_flow_review_demo.py)；2026-12-04 已通过） | 10～15 分钟 | [RAG 复验](demos/shared/rag_review.md) |
 | Day77 | 阶段变式 8 题 + 口头三件套（给谁用 / 怎么用 / 出问题怎么办） | 40～50 分钟 | 当天给 |
 
 闭卷：不翻演示、不翻记录；写完告诉 AI 即可。到期未做先补或改期，写进下面的「计划校准」，
@@ -356,6 +356,8 @@ Week10 每结束一天，**学员提出要求后**，AI 把当天的面试八股
 | 2026-12-03 | 无（学员要求） | 学员要 Day72 的面试八股 | 新增 [Day72 面试八股](demos/day72/day72_面试八股.md)（6 题 + 5 条速答追问），索引表登记；仍只在学员要求时产出 |
 | 2026-12-04 | Day73 按计划：约 1 天 | 实际跨 12-03～12-04；检查器首轮 6/6，但 pytest 抓出 messages 被回答阶段覆盖、渲染函数漏 return/格式多余符号，改完才绿 | 验收通过：检查器 6/6、pytest 12 passed、ruff 全过、`--fake` grounded 跑通；检查器原先按错误措辞判分，已改为语义判断并写进题面 |
 | 2026-12-04 | 无（学员要求） | 学员要 Day73 的面试八股 | 新增 [Day73 面试八股](demos/day73/day73_面试八股.md)（6 题 + 5 条速答追问）；按 Day73 题面订正 Day71 里 max_steps 的旧说法；索引表登记 |
+| 2026-12-04 | Day74 前 Week05/06 闭卷复验 | 前 5 题通过；第 6 题把 dev/holdout 方向说混，改写为「方向相反、样本小、不能下整体优劣结论」 | 六题通过；开始 Day74（RAG 项目 v1） |
+| 2026-12-11 | Day74 按计划：约 1 天 | 实际跨 12-04～12-11；切块从骨架写到通过、四组基线跑出、题集扩到 75 题；题集首轮有重复覆盖与 evidence 缺口，修正后通过 | 验收通过：check_day74 3/3、pytest 4 passed、ruff 全过；题集 60 dev + 15 holdout、五类各 15；记录观察题批改后通过 |
 
 ## 必做顺序
 
@@ -364,8 +366,8 @@ Week10 每结束一天，**学员提出要求后**，AI 把当天的面试八股
 - [x] Day72：agent 最小可运行（MCP + 循环 + 假模型 + trace v1）——2026-12-02 检查器 6/6、pytest 4 passed、`--fake` 跑通
 - [x] 复习：Day73 前 Week08 闭卷复验（10～15 分钟）——2026-12-03 通过
 - [x] Day73：agent 两种回答模式、引用校验、失败路径、测试与 6 场景——2026-12-04 检查器 6/6、pytest 12 passed、ruff 全过、`--fake` grounded 跑通
-- [ ] 复习：Day74 前 Week05/06 闭卷复验（10～15 分钟）
-- [ ] Day74：RAG 项目打包、切块升级、评测脚本、扩展题集
+- [x] 复习：Day74 前 Week05/06 闭卷复验（10～15 分钟）——2026-12-04 通过
+- [x] Day74：RAG 项目打包、切块升级、评测脚本、扩展题集——2026-12-11 check_day74 3/3、pytest 4 passed、ruff 全过；题集 75 题（60 dev + 15 holdout）
 - [ ] Day75：RAG 项目对照实验、错误分析、评测报告
 - [ ] Day76：两个项目的作品集材料与 3 分钟口头
 - [ ] Day77：阶段验收与交接

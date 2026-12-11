@@ -1,0 +1,299 @@
+"""Day74 旧基线复现与统一评测入口（AI 提供，不要求学员重写本文件）。
+
+用途：
+- 在固定语料快照、固定题集、固定 k 下跑三种检索模式：
+  vector（仅向量）、keyword（BM25 关键词）、hybrid（向量 + 关键词 RRF 融合）；
+- 用 Week06 已验收的指标函数算单题与整批指标，写成 JSON，供 Day74/75 对照；
+- `--scope python` 只读 notes/python-notes.md，用来复现 Week06 的历史数字；
+  `--scope all` 读 notes/ 下 4 份 Markdown，作为项目基线。
+
+约定：
+- 旧定长切块 = rag_core.chunk_documents(8 行, 重叠 2)；语义切块 = chunking.chunk_heading；
+- 每题独立检索一次，三条路径使用同一批切块与同一份相关编号；
+- 只跑 dev 题；holdout 题不检索、不写入报告，避免提前暴露。
+- 本文件只做「跑与记录」，不解释结果；结论由学员在 Day75 写。
+"""
+
+import argparse
+import hashlib
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from fastembed import TextEmbedding
+from qdrant_client import QdrantClient
+from qdrant_client.models import Distance, VectorParams
+
+from projects.notes_rag import evaluation, questions, rag_core
+from projects.notes_rag.chunking import chunk_heading
+
+REPO_ROOT = rag_core.REPO_ROOT
+CORPUS_ALL = [
+    "notes/python-notes.md",
+    "notes/check_env逐行讲解.md",
+    "notes/卡住了怎么办.md",
+    "notes/流式块解剖.md",
+]
+COLLECTION = "notes"
+DEFAULT_MODES = ["vector", "keyword", "hybrid"]
+
+
+def corpus_paths(scope: str) -> list[str]:
+    """按范围返回语料相对路径。
+
+    scope（str）："python" 只返回 python-notes.md；"all" 返回 notes/ 下全部 4 份。
+    返回值：list[str]，按固定顺序；非法 scope 抛 ValueError。
+    """
+    if scope == "python":
+        return ["notes/python-notes.md"]
+    if scope == "all":
+        return list(CORPUS_ALL)
+    raise ValueError(f"scope 只能是 python 或 all，收到 {scope!r}")
+
+
+def snapshot_sha256(paths: list[str]) -> str:
+    """计算语料快照的 SHA256（按给定顺序把文件字节拼接后哈希）。
+
+    paths（list[str]）：相对仓库根的文件路径。
+    返回值：str，64 位十六进制；用于确认两次运行读的是同一份原文。
+    """
+    digest = hashlib.sha256()
+    for relative in paths:
+        digest.update(relative.encode("utf-8"))
+        digest.update((REPO_ROOT / relative).read_bytes())
+    return digest.hexdigest()
+
+
+def file_sha256(path: Path) -> str:
+    """计算单个文件的 SHA256，返回 64 位十六进制字符串。"""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build_chunks(corpus: list[str], chunk_mode: str) -> list[Any]:
+    """读取语料并按指定方式切块。
+
+    corpus（list[str]）：相对路径清单；chunk_mode（str）："fixed" 或 "heading"。
+    返回值：list[Document]；fixed 用 8 行/重叠 2，heading 调学员的 chunk_heading。
+    """
+    documents = rag_core.load_sources(REPO_ROOT, corpus)
+    if chunk_mode == "fixed":
+        return rag_core.chunk_documents(documents, chunk_lines=8, overlap_lines=2)
+    if chunk_mode == "heading":
+        return chunk_heading(documents)
+    raise ValueError(f"chunk_mode 只能是 fixed 或 heading，收到 {chunk_mode!r}")
+
+
+def create_model() -> TextEmbedding:
+    """加载本地固定的中文 embedding 模型；只读缓存，不联网下载。"""
+    return TextEmbedding(
+        model_name=rag_core.MODEL_NAME,
+        cache_dir=str(rag_core.MODEL_CACHE),
+        threads=2,
+        cuda=False,
+        local_files_only=True,
+    )
+
+
+def build_client(chunks: list[Any], model: TextEmbedding) -> QdrantClient:
+    """把片段编码后写入内存 Qdrant 集合，返回已建好索引的客户端。
+
+    chunks（list[Document]）：待建索引的片段，必须有 id 与行号 metadata。
+    model（TextEmbedding）：与查询共用的模型。
+    返回值：QdrantClient（":memory:"），调用方负责 close；空片段也建空集合。
+    """
+    client = QdrantClient(":memory:")
+    client.create_collection(
+        collection_name=COLLECTION,
+        vectors_config=VectorParams(
+            size=rag_core.VECTOR_SIZE, distance=Distance.COSINE
+        ),
+    )
+    embedded = rag_core.vectorize_chunks(chunks, model)
+    rag_core.store_chunks(client, COLLECTION, embedded)
+    return client
+
+
+def ranking_for(
+    query: str,
+    chunks: list[Any],
+    client: QdrantClient,
+    model: TextEmbedding,
+    mode: str,
+    k: int,
+) -> list[str]:
+    """对一个问题按指定模式返回前 k 个片段编号。
+
+    query（str）：非空问题；chunks：全库片段；client：已建好的向量库；
+    model：与库内向量一致的模型；mode：vector / keyword / hybrid；k：正整数。
+    返回值：list[str]，按排名顺序，最多 k 条；空结果返回 []。
+    """
+    vector_ids: list[str] = []
+    if mode in {"vector", "hybrid"}:
+        query_vector = rag_core.vectorize_question(query, model)
+        pairs = rag_core.retrieve_chunks(client, COLLECTION, query_vector, limit=k)
+        vector_ids = [chunk.id for chunk, _score in pairs]
+    if mode == "vector":
+        return vector_ids
+    keyword_ids = evaluation.rank_keywords(query, chunks, limit=k)
+    if mode == "keyword":
+        return keyword_ids
+    if mode == "hybrid":
+        return evaluation.fuse_rankings(vector_ids, keyword_ids, limit=k)
+    raise ValueError(f"未知检索模式：{mode!r}")
+
+
+def evaluate(
+    cases: list[dict],
+    chunks: list[Any],
+    client: QdrantClient,
+    model: TextEmbedding,
+    modes: list[str],
+    k: int,
+) -> dict[str, Any]:
+    """逐题跑所有模式并汇总指标，返回可直接写 JSON 的字典。
+
+    cases（list[dict]）：dev 题；chunks/client/model：建好的索引；
+    modes：要跑的模式列表；k：正整数。
+    返回值：dict，含 modes -> {mode: {"summary": ..., "cases": {...}}}；
+        summary 是 evaluation.evaluate_queries 的汇总，cases 存每题排名与指标。
+    """
+    relevance = {
+        case["id"]: evaluation.project_relevance(case["evidence"], chunks)
+        for case in cases
+    }
+    rankings: dict[str, dict[str, list[str]]] = {mode: {} for mode in modes}
+    per_mode_cases: dict[str, dict[str, Any]] = {mode: {} for mode in modes}
+    for case in cases:
+        for mode in modes:
+            ranked_ids = ranking_for(case["question"], chunks, client, model, mode, k)
+            rankings[mode][case["id"]] = ranked_ids
+            metrics = evaluation.score_query(ranked_ids, relevance[case["id"]], k)
+            per_mode_cases[mode][case["id"]] = {
+                "ranked_ids": ranked_ids,
+                "relevant_ids": sorted(relevance[case["id"]]),
+                "metrics": metrics,
+            }
+    result: dict[str, Any] = {}
+    for mode in modes:
+        samples = [
+            {
+                "ranked_ids": rankings[mode][case["id"]],
+                "relevant_ids": relevance[case["id"]],
+            }
+            for case in cases
+        ]
+        result[mode] = {
+            "summary": evaluation.evaluate_queries(samples, k),
+            "cases": per_mode_cases[mode],
+        }
+    return result
+
+
+def run(
+    scope: str,
+    chunk_mode: str,
+    modes: list[str],
+    k: int,
+    out_path: Path,
+) -> dict[str, Any]:
+    """完成一次完整评测并写成 JSON，返回报告字典。
+
+    scope/chunk_mode/modes/k：见模块说明与 argparse。
+    out_path（Path）：报告输出路径，父目录自动创建；已存在则覆盖。
+    """
+    paths = corpus_paths(scope)
+    chunks = build_chunks(paths, chunk_mode)
+    cases = questions.split_cases(
+        questions.load_cases(REPO_ROOT / "projects/notes_rag/data/questions_v1.json"),
+        "dev",
+    )
+    model = create_model()
+    client = build_client(chunks, model)
+    try:
+        modes_result = evaluate(cases, chunks, client, model, modes, k)
+    finally:
+        client.close()
+    report = {
+        "schema_version": 1,
+        "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "scope": scope,
+        "corpus_paths": paths,
+        "corpus_snapshot_sha256": snapshot_sha256(paths),
+        "question_set": "projects/notes_rag/data/questions_v1.json",
+        "question_set_sha256": file_sha256(
+            REPO_ROOT / "projects/notes_rag/data/questions_v1.json"
+        ),
+        "chunk_mode": chunk_mode,
+        "chunk_params": {"chunk_lines": 8, "overlap_lines": 2}
+        if chunk_mode == "fixed"
+        else {"max_lines": 40},
+        "chunk_count": len(chunks),
+        "k": k,
+        "case_count": len(cases),
+        "modes": modes_result,
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return report
+
+
+def print_summary(report: dict[str, Any]) -> None:
+    """把报告的关键数字打印到控制台，便于和 Week06 旧数字对照。"""
+    print(
+        f"[配置] scope={report['scope']} "
+        f"chunk_mode={report['chunk_mode']} 块数={report['chunk_count']} "
+        f"k={report['k']} 题数={report['case_count']}"
+    )
+    for mode, payload in report["modes"].items():
+        summary = payload["summary"]
+        print(
+            f"[{mode}] mean_hit={summary['mean_hit']} "
+            f"mean_recall={summary['mean_recall']} "
+            f"mean_precision={summary['mean_precision']} "
+            f"有答案={summary['answerable_count']} "
+            f"无答案={summary['no_answer_count']}"
+        )
+
+
+def main() -> int:
+    """命令行入口：解析参数、跑评测、写 JSON、打印摘要。"""
+    parser = argparse.ArgumentParser(description="notes_rag 基线/对照评测")
+    parser.add_argument("--scope", choices=["python", "all"], default="python")
+    parser.add_argument("--chunk-mode", choices=["fixed", "heading"], default="fixed")
+    parser.add_argument(
+        "--modes",
+        default=",".join(DEFAULT_MODES),
+        help="逗号分隔：vector,keyword,hybrid",
+    )
+    parser.add_argument("--k", type=int, default=3)
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="报告路径；默认 projects/notes_rag/baselines/baseline_<chunk>_<scope>.json",
+    )
+    args = parser.parse_args()
+    modes = [mode.strip() for mode in args.modes.split(",") if mode.strip()]
+    for mode in modes:
+        if mode not in DEFAULT_MODES:
+            parser.error(f"未知模式：{mode}")
+    if args.k < 1:
+        parser.error("--k 必须是正整数")
+    out_path = args.out
+    if out_path is None:
+        out_path = (
+            REPO_ROOT
+            / "projects/notes_rag/baselines"
+            / f"baseline_{args.chunk_mode}_{args.scope}.json"
+        )
+    report = run(args.scope, args.chunk_mode, modes, args.k, out_path)
+    print_summary(report)
+    print(f"[写出] {out_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
