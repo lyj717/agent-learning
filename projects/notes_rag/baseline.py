@@ -17,6 +17,7 @@
 import argparse
 import hashlib
 import json
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -143,6 +144,91 @@ def ranking_for(
     raise ValueError(f"未知检索模式：{mode!r}")
 
 
+def reciprocal_rank(ranked_ids: list[str], relevant_ids: set[str]) -> float | None:
+    """返回第一个相关片段的倒数名次（MRR 的单题值）。
+
+    ranked_ids（list[str]）：按排名排列的候选编号。
+    relevant_ids（set[str]）：事先标好的相关编号；为空表示无答案题。
+    返回值：float|None；无答案题返回 None；有答案但前 k 条没命中返回 0.0。
+    """
+    if not relevant_ids:
+        return None
+    for index, chunk_id in enumerate(ranked_ids, start=1):
+        if chunk_id in relevant_ids:
+            return 1.0 / index
+    return 0.0
+
+
+def first_relevant_rank(ranked_ids: list[str], relevant_ids: set[str]) -> int | None:
+    """返回第一个相关片段在完整排名中的名次（1 起），用于区分「没检索到」与「名次低」。
+
+    ranked_ids（list[str]）：本题完整候选排名（最多 k 条）。
+    relevant_ids（set[str]）：相关编号；无答案题返回 None。
+    返回值：int|None；相关片段不在排名里返回 None。
+    """
+    if not relevant_ids:
+        return None
+    for index, chunk_id in enumerate(ranked_ids, start=1):
+        if chunk_id in relevant_ids:
+            return index
+    return None
+
+
+def type_breakdown(
+    cases: list[dict], per_mode_cases: dict[str, Any]
+) -> dict[str, dict[str, int | float | None]]:
+    """按题型汇总指标（有答案题平均；无答案题只报计数）。
+
+    cases（list[dict]）：本题集；per_mode_cases：evaluate 里逐题结果，含 metrics 与 mrr。
+    返回值：dict[type] -> {total, answerable, no_answer, mean_hit, mean_recall,
+        mean_precision, mean_mrr}；某题型没有有答案题时四个均值为 None。
+    """
+    grouped: dict[str, list[dict]] = {}
+    for case in cases:
+        grouped.setdefault(case["type"], []).append(case)
+    result: dict[str, dict[str, int | float | None]] = {}
+    for type_name, type_cases in grouped.items():
+        answerable = [
+            case
+            for case in type_cases
+            if per_mode_cases[case["id"]]["metrics"]["hit"] is not None
+        ]
+        payload: dict[str, int | float | None] = {
+            "total": len(type_cases),
+            "answerable": len(answerable),
+            "no_answer": len(type_cases) - len(answerable),
+            "mean_hit": None,
+            "mean_recall": None,
+            "mean_precision": None,
+            "mean_mrr": None,
+        }
+        if answerable:
+            count = len(answerable)
+            payload["mean_hit"] = (
+                sum(per_mode_cases[case["id"]]["metrics"]["hit"] for case in answerable)
+                / count
+            )
+            payload["mean_recall"] = (
+                sum(
+                    per_mode_cases[case["id"]]["metrics"]["recall"]
+                    for case in answerable
+                )
+                / count
+            )
+            payload["mean_precision"] = (
+                sum(
+                    per_mode_cases[case["id"]]["metrics"]["precision"]
+                    for case in answerable
+                )
+                / count
+            )
+            payload["mean_mrr"] = (
+                sum(per_mode_cases[case["id"]]["mrr"] for case in answerable) / count
+            )
+        result[type_name] = payload
+    return result
+
+
 def evaluate(
     cases: list[dict],
     chunks: list[Any],
@@ -164,15 +250,22 @@ def evaluate(
     }
     rankings: dict[str, dict[str, list[str]]] = {mode: {} for mode in modes}
     per_mode_cases: dict[str, dict[str, Any]] = {mode: {} for mode in modes}
+    latencies: dict[str, list[float]] = {mode: [] for mode in modes}
     for case in cases:
         for mode in modes:
+            started = time.perf_counter()
             ranked_ids = ranking_for(case["question"], chunks, client, model, mode, k)
+            latencies[mode].append(time.perf_counter() - started)
             rankings[mode][case["id"]] = ranked_ids
             metrics = evaluation.score_query(ranked_ids, relevance[case["id"]], k)
             per_mode_cases[mode][case["id"]] = {
                 "ranked_ids": ranked_ids,
                 "relevant_ids": sorted(relevance[case["id"]]),
                 "metrics": metrics,
+                "mrr": reciprocal_rank(ranked_ids, relevance[case["id"]]),
+                "first_relevant_rank": first_relevant_rank(
+                    ranked_ids, relevance[case["id"]]
+                ),
             }
     result: dict[str, Any] = {}
     for mode in modes:
@@ -183,9 +276,24 @@ def evaluate(
             }
             for case in cases
         ]
+        answerable = [case for case in cases if relevance[case["id"]]]
+        count = len(answerable)
+        mrr_values = [per_mode_cases[mode][case["id"]]["mrr"] for case in answerable]
+        no_answer = [case for case in cases if not relevance[case["id"]]]
+        refused = [case for case in no_answer if not rankings[mode][case["id"]]]
+        summary = evaluation.evaluate_queries(samples, k)
+        summary["mean_mrr"] = sum(mrr_values) / count if count else None
+        summary["correct_refusal_rate"] = (
+            len(refused) / len(no_answer) if no_answer else None
+        )
         result[mode] = {
-            "summary": evaluation.evaluate_queries(samples, k),
+            "summary": summary,
             "cases": per_mode_cases[mode],
+            "by_type": type_breakdown(cases, per_mode_cases[mode]),
+            "latency_seconds_total": sum(latencies[mode]),
+            "latency_seconds_mean": (
+                sum(latencies[mode]) / len(latencies[mode]) if latencies[mode] else None
+            ),
         }
     return result
 
@@ -196,34 +304,56 @@ def run(
     modes: list[str],
     k: int,
     out_path: Path,
+    *,
+    questions_path: Path | None = None,
+    split: str = "dev",
+    allow_holdout: bool = False,
 ) -> dict[str, Any]:
     """完成一次完整评测并写成 JSON，返回报告字典。
 
     scope/chunk_mode/modes/k：见模块说明与 argparse。
     out_path（Path）：报告输出路径，父目录自动创建；已存在则覆盖。
+    questions_path（Path|None）：题集路径，默认 v1；Day75 传 v2。
+    split（str）："dev" 或 "holdout"；holdout 必须显式 allow_holdout=True。
+    allow_holdout（bool）：防止误跑留出集；只允许在最后复核时打开。
     """
+    if split not in {"dev", "holdout"}:
+        raise ValueError(f"split 只能是 dev 或 holdout，收到 {split!r}")
+    if split == "holdout" and not allow_holdout:
+        raise ValueError("holdout 只能在最后复核时跑，需显式传 allow_holdout=True")
+    started = time.perf_counter()
     paths = corpus_paths(scope)
     chunks = build_chunks(paths, chunk_mode)
-    cases = questions.split_cases(
-        questions.load_cases(REPO_ROOT / "projects/notes_rag/data/questions_v1.json"),
-        "dev",
+    qpath = questions_path or (REPO_ROOT / "projects/notes_rag/data/questions_v1.json")
+    if not qpath.is_absolute():
+        qpath = REPO_ROOT / qpath
+    all_cases = questions.load_cases(qpath)
+    cases = questions.split_cases(all_cases, split)
+    if not cases:
+        raise ValueError(f"题集 {qpath} 在 split={split} 下没有题目")
+    question_set = (
+        str(qpath.relative_to(REPO_ROOT))
+        if qpath.is_relative_to(REPO_ROOT)
+        else str(qpath)
     )
     model = create_model()
     client = build_client(chunks, model)
+    index_seconds = time.perf_counter() - started
     try:
+        eval_started = time.perf_counter()
         modes_result = evaluate(cases, chunks, client, model, modes, k)
+        eval_seconds = time.perf_counter() - eval_started
     finally:
         client.close()
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "scope": scope,
         "corpus_paths": paths,
         "corpus_snapshot_sha256": snapshot_sha256(paths),
-        "question_set": "projects/notes_rag/data/questions_v1.json",
-        "question_set_sha256": file_sha256(
-            REPO_ROOT / "projects/notes_rag/data/questions_v1.json"
-        ),
+        "question_set": question_set,
+        "question_set_sha256": file_sha256(qpath),
+        "split": split,
         "chunk_mode": chunk_mode,
         "chunk_params": {"chunk_lines": 8, "overlap_lines": 2}
         if chunk_mode == "fixed"
@@ -231,6 +361,9 @@ def run(
         "chunk_count": len(chunks),
         "k": k,
         "case_count": len(cases),
+        "index_seconds": round(index_seconds, 3),
+        "eval_seconds": round(eval_seconds, 3),
+        "total_seconds": round(time.perf_counter() - started, 3),
         "modes": modes_result,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -253,9 +386,20 @@ def print_summary(report: dict[str, Any]) -> None:
             f"[{mode}] mean_hit={summary['mean_hit']} "
             f"mean_recall={summary['mean_recall']} "
             f"mean_precision={summary['mean_precision']} "
+            f"mean_mrr={summary.get('mean_mrr')} "
             f"有答案={summary['answerable_count']} "
-            f"无答案={summary['no_answer_count']}"
+            f"无答案={summary['no_answer_count']} "
+            f"无答案有候选={summary['no_answer_with_candidates']} "
+            f"正确拒答率={summary.get('correct_refusal_rate')}"
         )
+        for type_name, type_payload in payload["by_type"].items():
+            print(
+                f"  [{type_name}] 有答案={type_payload['answerable']} "
+                f"无答案={type_payload['no_answer']} "
+                f"hit={type_payload['mean_hit']} "
+                f"recall={type_payload['mean_recall']} "
+                f"mrr={type_payload['mean_mrr']}"
+            )
 
 
 def main() -> int:
@@ -270,6 +414,18 @@ def main() -> int:
     )
     parser.add_argument("--k", type=int, default=3)
     parser.add_argument(
+        "--questions",
+        type=Path,
+        default=None,
+        help="题集路径；默认 v1；Day75 传 projects/notes_rag/data/questions_v2.json",
+    )
+    parser.add_argument("--split", choices=["dev", "holdout"], default="dev")
+    parser.add_argument(
+        "--allow-holdout",
+        action="store_true",
+        help="只有最后复核留出集时才加；防止误跑未冻结的留出题",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=None,
@@ -282,6 +438,8 @@ def main() -> int:
             parser.error(f"未知模式：{mode}")
     if args.k < 1:
         parser.error("--k 必须是正整数")
+    if args.split == "holdout" and not args.allow_holdout:
+        parser.error("跑 holdout 需同时加 --allow-holdout（最后复核才允许）")
     out_path = args.out
     if out_path is None:
         out_path = (
@@ -289,7 +447,16 @@ def main() -> int:
             / "projects/notes_rag/baselines"
             / f"baseline_{args.chunk_mode}_{args.scope}.json"
         )
-    report = run(args.scope, args.chunk_mode, modes, args.k, out_path)
+    report = run(
+        args.scope,
+        args.chunk_mode,
+        modes,
+        args.k,
+        out_path,
+        questions_path=args.questions,
+        split=args.split,
+        allow_holdout=args.allow_holdout,
+    )
     print_summary(report)
     print(f"[写出] {out_path}")
     return 0

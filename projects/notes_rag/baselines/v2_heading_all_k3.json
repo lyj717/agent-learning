@@ -1,0 +1,3771 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-11T20:54:49+08:00",
+  "scope": "all",
+  "corpus_paths": [
+    "notes/python-notes.md",
+    "notes/check_env逐行讲解.md",
+    "notes/卡住了怎么办.md",
+    "notes/流式块解剖.md"
+  ],
+  "corpus_snapshot_sha256": "1081cf3a21e6322cac9e45b58ce2471e45ec8416e3957cc8e8b263ce65100211",
+  "question_set": "projects\\notes_rag\\data\\questions_v2.json",
+  "question_set_sha256": "afa172b5348885bbf9e34551c91578b8c219734662c41fe4749d61b1fbeff8ba",
+  "split": "dev",
+  "chunk_mode": "heading",
+  "chunk_params": {
+    "max_lines": 40
+  },
+  "chunk_count": 59,
+  "k": 3,
+  "case_count": 60,
+  "index_seconds": 4.99,
+  "eval_seconds": 1.423,
+  "total_seconds": 6.414,
+  "modes": {
+    "vector": {
+      "summary": {
+        "total": 60,
+        "answerable_count": 48,
+        "no_answer_count": 12,
+        "mean_hit": 0.7291666666666666,
+        "mean_recall": 0.6979166666666666,
+        "mean_precision": 0.24305555555555555,
+        "no_answer_with_candidates": 12,
+        "mean_mrr": 0.5902777777777778,
+        "correct_refusal_rate": 0.0
+      },
+      "cases": {
+        "q01": {
+          "ranked_ids": [
+            "notes/python-notes.md#L10-L19",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q02": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L186-L203",
+            "notes/check_env逐行讲解.md#L260-L279",
+            "notes/卡住了怎么办.md#L204-L214"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q03": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/python-notes.md#L113-L122",
+            "notes/check_env逐行讲解.md#L67-L106"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q04": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/流式块解剖.md#L25-L47"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q05": {
+          "ranked_ids": [
+            "notes/python-notes.md#L87-L99",
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L67-L106"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L87-L99"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q06": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/卡住了怎么办.md#L163-L170"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q07": {
+          "ranked_ids": [
+            "notes/python-notes.md#L10-L19",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/python-notes.md#L20-L30"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30",
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q08": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/python-notes.md#L87-L99",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q09": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L280-L318",
+            "notes/check_env逐行讲解.md#L164-L179",
+            "notes/流式块解剖.md#L25-L47"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q10": {
+          "ranked_ids": [
+            "notes/python-notes.md#L113-L122",
+            "notes/check_env逐行讲解.md#L359-L366",
+            "notes/python-notes.md#L1-L9"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q11": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L66-L78",
+            "notes/python-notes.md#L20-L30",
+            "notes/python-notes.md#L10-L19"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q12": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/卡住了怎么办.md#L204-L214",
+            "notes/python-notes.md#L45-L54"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q13": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L98-L116",
+            "notes/卡住了怎么办.md#L142-L162"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q14": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L186-L203",
+            "notes/python-notes.md#L1-L9",
+            "notes/check_env逐行讲解.md#L407-L426"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q15": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L117-L133",
+            "notes/python-notes.md#L31-L44",
+            "notes/check_env逐行讲解.md#L260-L279"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q16": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L67-L106",
+            "notes/python-notes.md#L87-L99"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q17": {
+          "ranked_ids": [
+            "notes/python-notes.md#L87-L99",
+            "notes/python-notes.md#L55-L66",
+            "notes/卡住了怎么办.md#L204-L214"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q18": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/卡住了怎么办.md#L79-L90"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q19": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/check_env逐行讲解.md#L124-L163",
+            "notes/python-notes.md#L80-L86"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q20": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L117-L133",
+            "notes/python-notes.md#L45-L54",
+            "notes/卡住了怎么办.md#L204-L214"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q21": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/python-notes.md#L87-L99"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q22": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/check_env逐行讲解.md#L180-L219"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q23": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q24": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/卡住了怎么办.md#L128-L141"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q25": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L66-L78",
+            "notes/python-notes.md#L20-L30",
+            "notes/python-notes.md#L10-L19"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q26": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/python-notes.md#L87-L99",
+            "notes/python-notes.md#L55-L66"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q27": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/check_env逐行讲解.md#L260-L279",
+            "notes/卡住了怎么办.md#L186-L203"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q28": {
+          "ranked_ids": [
+            "notes/python-notes.md#L80-L86",
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/check_env逐行讲解.md#L180-L219"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q29": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/python-notes.md#L20-L30",
+            "notes/python-notes.md#L31-L44"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L87-L99"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q30": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L204-L214",
+            "notes/check_env逐行讲解.md#L467-L480",
+            "notes/check_env逐行讲解.md#L319-L358"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q31": {
+          "ranked_ids": [
+            "notes/python-notes.md#L10-L19",
+            "notes/python-notes.md#L31-L44",
+            "notes/check_env逐行讲解.md#L180-L219"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q32": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L76-L97",
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L76-L97"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q33": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L76-L97",
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L76-L97"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q34": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L175-L185",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/卡住了怎么办.md#L142-L162"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q35": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L427-L466",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/check_env逐行讲解.md#L407-L426"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L427-L466"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q36": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/python-notes.md#L80-L86",
+            "notes/check_env逐行讲解.md#L467-L480"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L427-L466"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q37": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/卡住了怎么办.md#L91-L102",
+            "notes/卡住了怎么办.md#L175-L185"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q38": {
+          "ranked_ids": [
+            "notes/python-notes.md#L80-L86",
+            "notes/check_env逐行讲解.md#L467-L480",
+            "notes/卡住了怎么办.md#L79-L90"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q39": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/python-notes.md#L80-L86",
+            "notes/卡住了怎么办.md#L79-L90"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q40": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q41": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q42": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L48-L75",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q43": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/python-notes.md#L1-L9",
+            "notes/卡住了怎么办.md#L171-L174"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q44": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/卡住了怎么办.md#L204-L214",
+            "notes/卡住了怎么办.md#L142-L162"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q45": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/流式块解剖.md#L25-L47",
+            "notes/python-notes.md#L55-L66"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q46": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/check_env逐行讲解.md#L280-L318",
+            "notes/check_env逐行讲解.md#L407-L426"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q47": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L48-L75",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q48": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L1-L10",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q49": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L1-L7",
+            "notes/check_env逐行讲解.md#L319-L358",
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q50": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L8-L26",
+            "notes/卡住了怎么办.md#L7-L21",
+            "notes/check_env逐行讲解.md#L220-L259"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q51": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q52": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/check_env逐行讲解.md#L164-L179"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q53": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L22-L23",
+            "notes/卡住了怎么办.md#L1-L6",
+            "notes/卡住了怎么办.md#L7-L21"
+          ],
+          "relevant_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/卡住了怎么办.md#L24-L47",
+            "notes/卡住了怎么办.md#L48-L65",
+            "notes/卡住了怎么办.md#L66-L78",
+            "notes/卡住了怎么办.md#L79-L90",
+            "notes/卡住了怎么办.md#L91-L102"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 6,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q54": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L22-L23",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/check_env逐行讲解.md#L481-L502"
+          ],
+          "relevant_ids": [
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q55": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L25-L47",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/check_env逐行讲解.md#L107-L123"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q56": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/流式块解剖.md#L25-L47"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q57": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/check_env逐行讲解.md#L260-L279"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q58": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L180-L219",
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/python-notes.md#L1-L9"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q59": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L1-L10",
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q60": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L1-L10",
+            "notes/check_env逐行讲解.md#L319-L358",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        }
+      },
+      "by_type": {
+        "keyword": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.5833333333333334,
+          "mean_recall": 0.5833333333333334,
+          "mean_precision": 0.19444444444444442,
+          "mean_mrr": 0.40277777777777773
+        },
+        "paraphrase": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.75,
+          "mean_recall": 0.75,
+          "mean_precision": 0.25,
+          "mean_mrr": 0.625
+        },
+        "list_table_code": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.8333333333333334,
+          "mean_recall": 0.7916666666666666,
+          "mean_precision": 0.27777777777777773,
+          "mean_mrr": 0.6944444444444445
+        },
+        "no_answer": {
+          "total": 12,
+          "answerable": 0,
+          "no_answer": 12,
+          "mean_hit": null,
+          "mean_recall": null,
+          "mean_precision": null,
+          "mean_mrr": null
+        },
+        "multi_hop": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.75,
+          "mean_recall": 0.6666666666666666,
+          "mean_precision": 0.25,
+          "mean_mrr": 0.638888888888889
+        }
+      },
+      "latency_seconds_total": 0.42040809988975525,
+      "latency_seconds_mean": 0.007006801664829254
+    },
+    "keyword": {
+      "summary": {
+        "total": 60,
+        "answerable_count": 48,
+        "no_answer_count": 12,
+        "mean_hit": 0.875,
+        "mean_recall": 0.8368055555555555,
+        "mean_precision": 0.2916666666666667,
+        "no_answer_with_candidates": 12,
+        "mean_mrr": 0.7604166666666666,
+        "correct_refusal_rate": 0.0
+      },
+      "cases": {
+        "q01": {
+          "ranked_ids": [
+            "notes/python-notes.md#L10-L19",
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q02": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L186-L203",
+            "notes/python-notes.md#L45-L54",
+            "notes/python-notes.md#L31-L44"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q03": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L367-L406",
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q04": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q05": {
+          "ranked_ids": [
+            "notes/python-notes.md#L87-L99",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/python-notes.md#L45-L54"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L87-L99"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q06": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/python-notes.md#L1-L9",
+            "notes/卡住了怎么办.md#L128-L141"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q07": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/check_env逐行讲解.md#L481-L502",
+            "notes/python-notes.md#L10-L19"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30",
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q08": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/check_env逐行讲解.md#L67-L106",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q09": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/python-notes.md#L87-L99",
+            "notes/check_env逐行讲解.md#L407-L426"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q10": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L7-L21",
+            "notes/check_env逐行讲解.md#L481-L502",
+            "notes/python-notes.md#L1-L9"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q11": {
+          "ranked_ids": [
+            "notes/python-notes.md#L10-L19",
+            "notes/python-notes.md#L20-L30",
+            "notes/check_env逐行讲解.md#L220-L259"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q12": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/check_env逐行讲解.md#L280-L318",
+            "notes/check_env逐行讲解.md#L124-L163"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q13": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/流式块解剖.md#L98-L116",
+            "notes/check_env逐行讲解.md#L220-L259"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q14": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L186-L203",
+            "notes/check_env逐行讲解.md#L319-L358",
+            "notes/卡住了怎么办.md#L7-L21"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q15": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q16": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q17": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/check_env逐行讲解.md#L481-L502",
+            "notes/python-notes.md#L45-L54"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q18": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/python-notes.md#L87-L99"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q19": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/check_env逐行讲解.md#L481-L502",
+            "notes/流式块解剖.md#L25-L47"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q20": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L186-L203",
+            "notes/python-notes.md#L67-L79",
+            "notes/python-notes.md#L45-L54"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q21": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/check_env逐行讲解.md#L367-L406"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q22": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q23": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/卡住了怎么办.md#L142-L162",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q24": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q25": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L481-L502",
+            "notes/流式块解剖.md#L134-L146",
+            "notes/check_env逐行讲解.md#L67-L106"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q26": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L280-L318",
+            "notes/check_env逐行讲解.md#L481-L502",
+            "notes/python-notes.md#L55-L66"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q27": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/check_env逐行讲解.md#L67-L106"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q28": {
+          "ranked_ids": [
+            "notes/python-notes.md#L80-L86",
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/check_env逐行讲解.md#L467-L480"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q29": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/python-notes.md#L87-L99",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L87-L99"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q30": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/check_env逐行讲解.md#L124-L163",
+            "notes/check_env逐行讲解.md#L27-L66"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q31": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/check_env逐行讲解.md#L280-L318",
+            "notes/check_env逐行讲解.md#L67-L106"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q32": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L76-L97",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L76-L97"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q33": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L76-L97",
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L76-L97"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q34": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q35": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L427-L466",
+            "notes/卡住了怎么办.md#L7-L21",
+            "notes/check_env逐行讲解.md#L280-L318"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L427-L466"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q36": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L467-L480",
+            "notes/check_env逐行讲解.md#L427-L466",
+            "notes/python-notes.md#L80-L86"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L427-L466"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q37": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/python-notes.md#L87-L99"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q38": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L467-L480",
+            "notes/python-notes.md#L80-L86",
+            "notes/卡住了怎么办.md#L79-L90"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q39": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L467-L480",
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/check_env逐行讲解.md#L481-L502"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q40": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q41": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q42": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L48-L75",
+            "notes/流式块解剖.md#L98-L116",
+            "notes/check_env逐行讲解.md#L407-L426"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q43": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/python-notes.md#L1-L9",
+            "notes/check_env逐行讲解.md#L220-L259"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q44": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/check_env逐行讲解.md#L124-L163",
+            "notes/check_env逐行讲解.md#L280-L318"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q45": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/流式块解剖.md#L25-L47",
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q46": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/check_env逐行讲解.md#L407-L426"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q47": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L48-L75",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q48": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q49": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L1-L7",
+            "notes/check_env逐行讲解.md#L8-L26",
+            "notes/python-notes.md#L87-L99"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q50": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L8-L26",
+            "notes/流式块解剖.md#L25-L47",
+            "notes/卡住了怎么办.md#L7-L21"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q51": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L48-L75",
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q52": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L48-L75",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q53": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L1-L6",
+            "notes/卡住了怎么办.md#L22-L23",
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "relevant_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/卡住了怎么办.md#L24-L47",
+            "notes/卡住了怎么办.md#L48-L65",
+            "notes/卡住了怎么办.md#L66-L78",
+            "notes/卡住了怎么办.md#L79-L90",
+            "notes/卡住了怎么办.md#L91-L102"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 6,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.16666666666666666,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q54": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/卡住了怎么办.md#L7-L21",
+            "notes/python-notes.md#L87-L99"
+          ],
+          "relevant_ids": [
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q55": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L1-L10",
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q56": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/check_env逐行讲解.md#L124-L163"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q57": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/python-notes.md#L1-L9",
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q58": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L8-L26",
+            "notes/check_env逐行讲解.md#L180-L219",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q59": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/python-notes.md#L1-L9"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q60": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L1-L10",
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        }
+      },
+      "by_type": {
+        "keyword": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.9166666666666666,
+          "mean_recall": 0.9166666666666666,
+          "mean_precision": 0.3055555555555555,
+          "mean_mrr": 0.7222222222222222
+        },
+        "paraphrase": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.6666666666666666,
+          "mean_recall": 0.6666666666666666,
+          "mean_precision": 0.2222222222222222,
+          "mean_mrr": 0.625
+        },
+        "list_table_code": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 1.0,
+          "mean_recall": 0.8888888888888888,
+          "mean_precision": 0.3333333333333333,
+          "mean_mrr": 0.8611111111111112
+        },
+        "no_answer": {
+          "total": 12,
+          "answerable": 0,
+          "no_answer": 12,
+          "mean_hit": null,
+          "mean_recall": null,
+          "mean_precision": null,
+          "mean_mrr": null
+        },
+        "multi_hop": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.9166666666666666,
+          "mean_recall": 0.875,
+          "mean_precision": 0.3055555555555555,
+          "mean_mrr": 0.8333333333333334
+        }
+      },
+      "latency_seconds_total": 0.29210439999587834,
+      "latency_seconds_mean": 0.004868406666597973
+    },
+    "hybrid": {
+      "summary": {
+        "total": 60,
+        "answerable_count": 48,
+        "no_answer_count": 12,
+        "mean_hit": 0.8333333333333334,
+        "mean_recall": 0.8055555555555555,
+        "mean_precision": 0.27777777777777773,
+        "no_answer_with_candidates": 12,
+        "mean_mrr": 0.6840277777777778,
+        "correct_refusal_rate": 0.0
+      },
+      "cases": {
+        "q01": {
+          "ranked_ids": [
+            "notes/python-notes.md#L10-L19",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/python-notes.md#L1-L9"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q02": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L186-L203",
+            "notes/check_env逐行讲解.md#L260-L279",
+            "notes/python-notes.md#L45-L54"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q03": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L367-L406",
+            "notes/python-notes.md#L113-L122"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q04": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/check_env逐行讲解.md#L407-L426"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q05": {
+          "ranked_ids": [
+            "notes/python-notes.md#L87-L99",
+            "notes/python-notes.md#L45-L54",
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L87-L99"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q06": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/卡住了怎么办.md#L128-L141"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q07": {
+          "ranked_ids": [
+            "notes/python-notes.md#L10-L19",
+            "notes/python-notes.md#L1-L9",
+            "notes/check_env逐行讲解.md#L481-L502"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30",
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q08": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/check_env逐行讲解.md#L67-L106"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q09": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L280-L318",
+            "notes/python-notes.md#L67-L79",
+            "notes/check_env逐行讲解.md#L164-L179"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q10": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/python-notes.md#L113-L122",
+            "notes/卡住了怎么办.md#L7-L21"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q11": {
+          "ranked_ids": [
+            "notes/python-notes.md#L10-L19",
+            "notes/python-notes.md#L20-L30",
+            "notes/卡住了怎么办.md#L66-L78"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q12": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/check_env逐行讲解.md#L280-L318",
+            "notes/卡住了怎么办.md#L204-L214"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q13": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/python-notes.md#L31-L44",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q14": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L186-L203",
+            "notes/check_env逐行讲解.md#L319-L358",
+            "notes/python-notes.md#L1-L9"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q15": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/python-notes.md#L45-L54"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q16": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/check_env逐行讲解.md#L67-L106"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q17": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/python-notes.md#L87-L99",
+            "notes/check_env逐行讲解.md#L481-L502"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q18": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q19": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/check_env逐行讲解.md#L124-L163",
+            "notes/check_env逐行讲解.md#L481-L502"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q20": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/卡住了怎么办.md#L186-L203",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q21": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/check_env逐行讲解.md#L367-L406"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q22": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/check_env逐行讲解.md#L180-L219"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q23": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/卡住了怎么办.md#L142-L162"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q24": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/卡住了怎么办.md#L128-L141"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q25": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L481-L502",
+            "notes/卡住了怎么办.md#L66-L78",
+            "notes/python-notes.md#L20-L30"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L20-L30"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q26": {
+          "ranked_ids": [
+            "notes/python-notes.md#L55-L66",
+            "notes/check_env逐行讲解.md#L280-L318",
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L55-L66"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q27": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/python-notes.md#L67-L79",
+            "notes/check_env逐行讲解.md#L260-L279"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q28": {
+          "ranked_ids": [
+            "notes/python-notes.md#L80-L86",
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/check_env逐行讲解.md#L180-L219"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q29": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/python-notes.md#L20-L30",
+            "notes/python-notes.md#L87-L99"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L87-L99"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q30": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/卡住了怎么办.md#L204-L214",
+            "notes/check_env逐行讲解.md#L124-L163"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q31": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/python-notes.md#L10-L19",
+            "notes/check_env逐行讲解.md#L280-L318"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q32": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L76-L97",
+            "notes/流式块解剖.md#L48-L75",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L76-L97"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q33": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L76-L97",
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L76-L97"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q34": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L175-L185",
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q35": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L427-L466",
+            "notes/卡住了怎么办.md#L7-L21",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L427-L466"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q36": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L467-L480",
+            "notes/python-notes.md#L80-L86",
+            "notes/check_env逐行讲解.md#L27-L66"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L427-L466"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q37": {
+          "ranked_ids": [
+            "notes/python-notes.md#L45-L54",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/卡住了怎么办.md#L91-L102"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L45-L54"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q38": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L467-L480",
+            "notes/python-notes.md#L80-L86",
+            "notes/卡住了怎么办.md#L79-L90"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q39": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L27-L66",
+            "notes/check_env逐行讲解.md#L467-L480",
+            "notes/python-notes.md#L80-L86"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L80-L86"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q40": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q41": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q42": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L48-L75",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q43": {
+          "ranked_ids": [
+            "notes/python-notes.md#L1-L9",
+            "notes/python-notes.md#L31-L44",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q44": {
+          "ranked_ids": [
+            "notes/python-notes.md#L31-L44",
+            "notes/check_env逐行讲解.md#L124-L163",
+            "notes/卡住了怎么办.md#L204-L214"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L31-L44"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q45": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/流式块解剖.md#L25-L47",
+            "notes/python-notes.md#L55-L66"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q46": {
+          "ranked_ids": [
+            "notes/python-notes.md#L67-L79",
+            "notes/check_env逐行讲解.md#L407-L426",
+            "notes/check_env逐行讲解.md#L280-L318"
+          ],
+          "relevant_ids": [
+            "notes/python-notes.md#L67-L79"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q47": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L48-L75",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q48": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L1-L10",
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 0,
+            "hit": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "mrr": 0.0,
+          "first_relevant_rank": null
+        },
+        "q49": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L1-L7",
+            "notes/check_env逐行讲解.md#L8-L26",
+            "notes/check_env逐行讲解.md#L319-L358"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.5,
+          "first_relevant_rank": 2
+        },
+        "q50": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L8-L26",
+            "notes/卡住了怎么办.md#L7-L21",
+            "notes/流式块解剖.md#L25-L47"
+          ],
+          "relevant_ids": [
+            "notes/check_env逐行讲解.md#L8-L26"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q51": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L11-L24"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q52": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L98-L116",
+            "notes/流式块解剖.md#L117-L133",
+            "notes/流式块解剖.md#L48-L75"
+          ],
+          "relevant_ids": [
+            "notes/流式块解剖.md#L134-L146",
+            "notes/流式块解剖.md#L98-L116"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.5,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q53": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L1-L6",
+            "notes/卡住了怎么办.md#L22-L23",
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "relevant_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/卡住了怎么办.md#L24-L47",
+            "notes/卡住了怎么办.md#L48-L65",
+            "notes/卡住了怎么办.md#L66-L78",
+            "notes/卡住了怎么办.md#L79-L90",
+            "notes/卡住了怎么办.md#L91-L102"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 6,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 0.16666666666666666,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 0.3333333333333333,
+          "first_relevant_rank": 3
+        },
+        "q54": {
+          "ranked_ids": [
+            "notes/卡住了怎么办.md#L103-L127",
+            "notes/卡住了怎么办.md#L22-L23",
+            "notes/卡住了怎么办.md#L7-L21"
+          ],
+          "relevant_ids": [
+            "notes/卡住了怎么办.md#L103-L127"
+          ],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "matched_count": 1,
+            "hit": 1,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          "mrr": 1.0,
+          "first_relevant_rank": 1
+        },
+        "q55": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L1-L10",
+            "notes/流式块解剖.md#L25-L47",
+            "notes/python-notes.md#L1-L9"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q56": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/流式块解剖.md#L1-L10",
+            "notes/check_env逐行讲解.md#L124-L163"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q57": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L117-L133"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q58": {
+          "ranked_ids": [
+            "notes/check_env逐行讲解.md#L180-L219",
+            "notes/check_env逐行讲解.md#L8-L26",
+            "notes/check_env逐行讲解.md#L27-L66"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q59": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L11-L24",
+            "notes/python-notes.md#L1-L9",
+            "notes/流式块解剖.md#L1-L10"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        },
+        "q60": {
+          "ranked_ids": [
+            "notes/流式块解剖.md#L1-L10",
+            "notes/流式块解剖.md#L11-L24",
+            "notes/check_env逐行讲解.md#L319-L358"
+          ],
+          "relevant_ids": [],
+          "metrics": {
+            "retrieved_count": 3,
+            "relevant_count": 0,
+            "matched_count": 0,
+            "hit": null,
+            "recall": null,
+            "precision": null
+          },
+          "mrr": null,
+          "first_relevant_rank": null
+        }
+      },
+      "by_type": {
+        "keyword": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.75,
+          "mean_recall": 0.75,
+          "mean_precision": 0.25,
+          "mean_mrr": 0.625
+        },
+        "paraphrase": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.8333333333333334,
+          "mean_recall": 0.8333333333333334,
+          "mean_precision": 0.27777777777777773,
+          "mean_mrr": 0.5972222222222222
+        },
+        "list_table_code": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 1.0,
+          "mean_recall": 0.8888888888888888,
+          "mean_precision": 0.3333333333333333,
+          "mean_mrr": 0.8472222222222222
+        },
+        "no_answer": {
+          "total": 12,
+          "answerable": 0,
+          "no_answer": 12,
+          "mean_hit": null,
+          "mean_recall": null,
+          "mean_precision": null,
+          "mean_mrr": null
+        },
+        "multi_hop": {
+          "total": 12,
+          "answerable": 12,
+          "no_answer": 0,
+          "mean_hit": 0.75,
+          "mean_recall": 0.75,
+          "mean_precision": 0.25,
+          "mean_mrr": 0.6666666666666666
+        }
+      },
+      "latency_seconds_total": 0.7077442000736482,
+      "latency_seconds_mean": 0.011795736667894137
+    }
+  }
+}
