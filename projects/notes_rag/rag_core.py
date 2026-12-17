@@ -31,13 +31,21 @@ check_grounded_reply：校验模型回复的结构与引用编号，返回 dict�
 导入本文件不会加载模型、创建数据库、读取资料或发起模型请求。
 """
 
+from __future__ import annotations
+
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from fastembed import TextEmbedding
 from langchain_core.documents import Document
-from qdrant_client import QdrantClient
-from qdrant_client.models import PointStruct
+
+# fastembed / qdrant-client 是重依赖：只在真正做向量化、入库、检索的函数里导入，
+# 让 load_sources/chunk_documents/matches_source/build_grounded_messages/
+# check_grounded_reply 这些纯函数在没有装它们的离线环境（含 CI）也能用。
+# 这里只在类型检查时引用它们的类型名，运行时不会加载。
+if TYPE_CHECKING:
+    from fastembed import TextEmbedding
+    from qdrant_client import QdrantClient
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"
@@ -263,6 +271,9 @@ def store_chunks(
     """
     if not embedded_chunks:
         return 0
+
+    from qdrant_client.models import PointStruct
+
     points = []
     count = 0
     for index, tup in enumerate(embedded_chunks, start=1):

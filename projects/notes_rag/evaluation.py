@@ -19,7 +19,9 @@ vector_search 是运行环境传入的回调，不在这里实现；本题批量
 import re
 
 from langchain_core.documents import Document
-from rank_bm25 import BM25Okapi
+
+# rank_bm25 是重依赖：只在 rank_keywords 真正算分时导入，离线 CI 不装它也能跑
+# fuse_rankings / score_query / evaluate_queries 等其余函数。
 
 
 def tokenize_text(text: str) -> list[str]:
@@ -58,6 +60,9 @@ def rank_keywords(query: str, chunks: list[Document], limit: int = 3) -> list[st
             id_list.append(chunk.id)
     if not corpus:
         return []
+
+    from rank_bm25 import BM25Okapi
+
     # BM25Okapi(corpus)：每个子列表是一块词项；get_scores 返回与 corpus 对应的分数。
     bm25 = BM25Okapi(corpus)
     scores = bm25.get_scores(query=token_query)
